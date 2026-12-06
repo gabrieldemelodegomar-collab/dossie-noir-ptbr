@@ -1,0 +1,109 @@
+DOSSIÊ NOIR PT-BR
+Guia de lançamento
+
+O projeto do Claude está em D:\Mods\LANoire-PTBR. Em 06/12/2026, o painel
+registrava 109 lotes no inventário, com 17.075 falas catalogadas, 9.304
+dubladas e 8.105 conferidas pelo pipeline. Nos dois primeiros casos,
+133 + 117 falas estavam instaladas. Os números descrevem etapas técnicas.
+O teste do usuário encontrou falas atrasadas, ausentes e problemas nos
+títulos dos casos. Use “em teste” nas publicações.
+
+O que divulgar
+
+Use o teaser vertical e a capa com o mesmo nome de campanha. O teaser mostra
+uma cena fictícia original com vozes sintéticas genéricas. A página oferece
+duas edições do diálogo e uma transcrição. Conte como o trabalho começou
+com L.A. Noire e peça uma opinião específica sobre as pausas.
+
+O protótipo local usa clones de voz dos atores e reaproveita materiais da
+tradução da Tribo Gamer/GGames. O histórico do projeto reservou os clones ao
+uso pessoal. A campanha se concentra em trabalho original, gravação com
+vozes autorizadas e revisão de áudio. Para uma eventual distribuição do mod,
+confirme as condições de uso do jogo, da tradução e das vozes com os
+respectivos titulares. A publicação inclui apenas materiais criados para
+esta campanha.
+
+Onde começar
+
+1. Publique o teaser em um perfil que você controla. Use o Reel ou Short
+   como primeiro contato e faça uma pergunta que dê para responder com
+   poucas palavras. Leve a pessoa direto para a amostra.
+2. Na mesma semana, faça um post de discussão na comunidade de L.A. Noire
+   ou de jogos no Brasil. Consulte as regras e use o texto de fórum. Se a
+   comunidade restringir links de apoio, concentre a conversa na amostra.
+3. Fixe o post principal para concentrar respostas. Aproveite os primeiros
+   comentários para encontrar pessoas interessadas em dar voz com
+   autorização, revisar falas ou ajudar a testar. Peça o perfil ou
+   portfólio por um canal seu se quiser continuar em particular.
+4. Depois de uma semana, volte com uma correção sugerida pela comunidade.
+   Mostre o resultado e atualize os valores da campanha quando houver.
+
+Como abrir a arrecadação
+
+Para o primeiro ciclo, use uma campanha pontual de meta livre na APOIA.se
+para financiar uma cena original que você consegue produzir mesmo com
+apoio parcial. A plataforma exige validação do recebedor. Confirme na conta
+a taxa escolhida e o método de repasse antes de anunciar o valor.
+
+Monte a meta com orçamentos reais de gravação, edição e revisão. O cálculo
+é meta bruta = custo líquido dividido por (1 − taxa em decimal). Exemplo
+de cálculo: R$ 450 líquidos com taxa de 13% exigem cerca de R$ 517,25 brutos.
+Esse exemplo serve para planejamento. Publique o valor que corresponde ao
+seu orçamento e à taxa efetiva. R$ 5, R$ 15 e R$ 30 são sugestões iniciais de
+apoio voluntário, sujeitas aos valores aceitos pela plataforma.
+
+Inclua no texto o que o apoio financia, o primeiro resultado esperado
+e como você vai prestar contas. Feche o primeiro ciclo com total bruto,
+taxas, líquido, despesas e link para o material que saiu.
+
+Como ligar o site à campanha
+
+O ZIP contém uma página estática. Extraia o arquivo e abra index.html
+para conferir. Em campanha.js, preencha apoio com o link HTTPS da campanha,
+comunidade com o endereço do post principal e paginaPublica com a URL
+pública do site. A página só mostra os botões correspondentes quando os
+endereços são preenchidos. Confira os três destinos antes da divulgação.
+Use o endereço público em [PÁGINA] e o da arrecadação em [CAMPANHA] nos
+textos para publicar. Na prévia privada, o aviso de arrecadação fechada
+fica no lugar do botão de contribuição.
+
+O que medir na primeira semana
+
+Anote, por canal, visualizações do vídeo, comentários que respondem à
+pergunta e cliques para a página se a rede reportar esse número. Para
+identificar a origem dos cliques no seu serviço de métricas, você pode
+usar ?utm_source=instagram&utm_medium=social&utm_campaign=dossie-noir e
+trocar instagram por youtube ou outro canal. Só use números de visitas
+quando a hospedagem ou a ferramenta de métricas reportar visitas. Para
+a arrecadação, use apoiadores e total líquido do painel da plataforma.
+Volte primeiro ao canal que gerou conversa e participação.
+
+Referências
+
+APOIA.se, campanha pontual de meta livre
+https://descubra.apoia.se/pontual-meta-livre
+
+APOIA.se, confirmação dos dados bancários
+https://suporte.apoia.se/hc/pt-br/articles/219814967-Como-confirmar-os-dados-banc%C3%A1rios-para-recebimento-dos-meus-apoios
+
+Rockstar Games, orientações sobre mods para um jogador
+https://support.rockstargames.com/articles/5NVOAYjcTomO8v6SX2k76k/pc-single-player-mods
+
+Nexus Mods, regras de divulgação de uso de IA para eventual publicação
+https://help.nexusmods.com/article/180-ai-policy-changes-2026
+
+Arte da campanha
+
+Capa gerada com a ferramenta integrada de geração de imagens. Prompt:
+“Landscape 3:2 editorial key art for an independent Brazilian game
+localization and voiceover community project, original retro noir
+documentary still, 1940s audio recording room at night, close-up hero
+period-correct ribbed metallic broadcast microphone and a closed dark
+green spiral-less reporter notebook on desk, rain and deep dark teal
+out-of-focus city through Venetian blinds behind, a restrained amber
+practical light accent on the mic from the right, near-black teal
+shadows, tactile film grain. Composition subject center-right, strong
+legible shape, ample atmospheric dark space around it and can crop to
+portrait from center-right. Premium realistic photography, cinematic
+contrast and sharp textures, understated. No words, no readable labels,
+no logos, no human figure, no game art or franchise branding.”

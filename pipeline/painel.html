@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dossiê Noir — Central de Dublagem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --fundo:#0e0d0b; --papel:#16140f; --cartao:#1c1a14; --linha:#2e2a20; --linha2:#3d3729;
+  --ouro:#d6a84e; --ouro2:#f1d08a; --creme:#efe6d2; --cinza:#9a917e; --apagado:#5f584a;
+  --verde:#7fb37a; --azul:#7aa6c9; --vermelho:#d0645a; --ambar:#e3a24a;
+  --serif: "Georgia", "Times New Roman", serif;
+  --sans: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--fundo);color:var(--creme);font-family:var(--sans);min-height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(214,168,78,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(214,168,78,.06), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px),
+    var(--fundo);
+  padding:26px 34px 40px;
+}
+/* ------------------------------------------------ topo */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:22px;border-bottom:1px solid var(--linha);padding-bottom:18px}
+.selo{width:58px;height:58px;border:2px solid var(--ouro);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);color:var(--ouro);font-size:22px;letter-spacing:1px;position:relative;flex:none}
+.selo::after{content:"";position:absolute;inset:4px;border:1px solid rgba(214,168,78,.45);border-radius:50%}
+.marca h1{font-family:var(--serif);font-weight:normal;font-size:30px;letter-spacing:6px;color:var(--ouro2)}
+.marca p{color:var(--cinza);letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-top:3px}
+.status{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+@media (max-width:600px){.status{margin-left:0;width:100%}.status button{flex:1 1 40%}}
+.pilula{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--linha2);border-radius:999px;
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--cinza);background:rgba(0,0,0,.25)}
+.pilula i{width:9px;height:9px;border-radius:50%;background:var(--apagado)}
+.pilula.vivo i{background:var(--verde);box-shadow:0 0 0 0 rgba(127,179,122,.6);animation:pulso 1.8s infinite}
+.pilula.vivo{color:var(--verde)}
+.pilula.parado i{background:var(--ambar)} .pilula.parado{color:var(--ambar)}
+.pilula.jogo{color:var(--azul)} .pilula.jogo i{background:var(--azul)}
+@keyframes pulso{70%{box-shadow:0 0 0 9px rgba(127,179,122,0)}100%{box-shadow:0 0 0 0 rgba(127,179,122,0)}}
+button{font-family:var(--sans);font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  padding:9px 16px;border-radius:6px;border:1px solid var(--linha2);background:var(--cartao);color:var(--creme);transition:.2s}
+button:hover{border-color:var(--ouro);color:var(--ouro2)}
+button.principal{background:linear-gradient(180deg,#e2b85f,#b98a33);color:#1a1408;border-color:#e2b85f;font-weight:600}
+button.principal:hover{filter:brightness(1.08);color:#1a1408}
+/* ------------------------------------------------ contadores */
+.contadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.cont.geral{grid-column:span 2;min-width:300px}
+.cont{background:linear-gradient(180deg,var(--cartao),var(--papel));border:1px solid var(--linha);border-radius:10px;
+  padding:16px 18px;position:relative;overflow:hidden}
+.cont::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ouro);opacity:.7}
+.cont h3{font-weight:normal;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cinza)}
+.cont .num{font-family:var(--serif);font-size:36px;color:var(--creme);margin-top:8px;font-variant-numeric:tabular-nums;line-height:1}
+.cont .num small{font-size:16px;color:var(--cinza);font-family:var(--sans)}
+.cont .sub{font-size:12px;color:var(--apagado);margin-top:6px}
+.geral{display:flex;align-items:center;gap:18px}
+.anel{width:96px;height:96px;flex:none;position:relative}
+.anel svg{transform:rotate(-90deg)}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:normal;color:var(--ouro2)}
+/* ------------------------------------------------ esteira */
+h2{font-family:var(--serif);font-weight:normal;color:var(--ouro);letter-spacing:3px;font-size:15px;text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--linha2),transparent)}
+.esteira{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;position:relative}
+.faixa{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:14px;min-height:132px;position:relative;transition:.3s}
+.faixa.ativa{border-color:rgba(214,168,78,.55);box-shadow:0 0 0 1px rgba(214,168,78,.15),0 10px 30px -15px rgba(214,168,78,.35)}
+.faixa .rot{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza)}
+.faixa .rot span:last-child{font-size:10px;padding:2px 7px;border-radius:4px;background:#0006;color:var(--apagado)}
+.faixa.ativa .rot span:last-child{color:var(--verde)}
+.faixa .lote{font-family:var(--serif);font-size:17px;margin:10px 0 2px;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixa .det{font-size:12px;color:var(--cinza);min-height:16px}
+.barra{height:6px;border-radius:9px;background:#0008;overflow:hidden;margin-top:12px;position:relative}
+.barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9c7330,var(--ouro2));transition:width .8s ease}
+.faixa.ativa .barra i{background-size:200% 100%;background-image:linear-gradient(90deg,#9c7330,var(--ouro2),#9c7330);animation:brilho 2.2s linear infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.engrenagem{position:absolute;right:12px;bottom:10px;opacity:.12;font-size:28px}
+.faixa.ativa .engrenagem{opacity:.35;animation:gira 4s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* ------------------------------------------------ carrossel */
+.carrossel{margin-top:26px}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.aba{padding:8px 13px;border-radius:6px;border:1px solid var(--linha);background:transparent;color:var(--cinza);font-size:12px;position:relative;overflow:hidden}
+.aba .p{position:absolute;left:0;bottom:0;height:2px;background:var(--ouro);transition:width .8s}
+.aba.sel{color:var(--ouro2);border-color:var(--ouro);background:rgba(214,168,78,.07)}
+.palco{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--linha);background:var(--papel)}
+.trilho{display:flex;transition:transform .7s cubic-bezier(.65,.05,.25,1)}
+.slide{min-width:100%;padding:22px 26px 18px}
+.slide .cab{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.slide .cab h4{font-family:var(--serif);font-weight:normal;font-size:28px;letter-spacing:1px}
+.slide .cab .resumo{color:var(--cinza);font-size:13px}
+.slide .cab .pct{margin-left:auto;font-family:var(--serif);font-size:28px;color:var(--ouro2)}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;padding:0;font-size:18px;z-index:2;background:#000a}
+.seta.e{left:8px}.seta.d{right:8px}
+.lotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px 18px;max-height:380px;overflow:auto;padding-right:6px}
+.lotes::-webkit-scrollbar{width:6px}.lotes::-webkit-scrollbar-thumb{background:var(--linha2);border-radius:9px}
+.lt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 12px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.015)}
+.lt.vivo{border-color:rgba(214,168,78,.35);background:rgba(214,168,78,.05)}
+.lt.pronto{opacity:.85}
+.lt .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt .t em{font-style:normal;color:var(--apagado);font-size:11px;margin-left:6px;letter-spacing:1px}
+.lt .n{font-size:12px;color:var(--cinza);font-variant-numeric:tabular-nums;text-align:right}
+.etapas{grid-column:1/-1;display:flex;gap:4px}
+.et{flex:1;height:18px;border-radius:4px;background:#0007;position:relative;overflow:hidden;font-size:9.5px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--apagado);display:grid;place-items:center}
+.et i{position:absolute;left:0;top:0;bottom:0;background:rgba(214,168,78,.22);transition:width .8s}
+.et span{position:relative}
+.et.ok{background:rgba(127,179,122,.16);color:var(--verde)}
+.et.rodando{color:var(--ouro2);box-shadow:inset 0 0 0 1px rgba(214,168,78,.5)}
+.et.aguardando{color:var(--azul);box-shadow:inset 0 0 0 1px rgba(122,166,201,.45)}
+.et.erro{color:var(--vermelho);box-shadow:inset 0 0 0 1px rgba(208,100,90,.6)}
+.pontos{display:flex;justify-content:center;gap:7px;padding:10px 0 14px}
+.pontos b{width:7px;height:7px;border-radius:50%;background:var(--linha2);cursor:pointer;transition:.3s}
+.pontos b.sel{background:var(--ouro);width:22px;border-radius:9px}
+/* ------------------------------------------------ rodape */
+.baixo{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:26px}
+.caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:14px 16px}
+.feed{max-height:210px;overflow:auto;font-size:13px}
+.feed div{display:flex;gap:12px;padding:6px 0;border-bottom:1px dashed #2a261d}
+.feed time{color:var(--apagado);font-variant-numeric:tabular-nums;flex:none}
+.feed .ok{color:var(--verde)}.feed .erro{color:var(--vermelho)}.feed .aviso{color:var(--ambar)}
+.legenda{font-size:12.5px;color:var(--cinza);line-height:1.75}
+.legenda b{color:var(--creme);font-weight:normal}
+.vazio{color:var(--apagado);font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div class="selo">DN</div>
+  <div class="marca"><h1>DOSSIÊ NOIR</h1><p>Central de Dublagem PT-BR · L.A. Noire</p></div>
+  <div class="status">
+    <div class="pilula jogo" id="pJogo" style="display:none"><i></i>Jogo aberto</div>
+    <div class="pilula" id="pStatus"><i></i><span>Conectando…</span></div>
+    <button id="bJogo" onclick="acao('jogo')" title="Pausa a GPU enquanto o L.A. Noire estiver aberto">Pausar ao jogar: não</button>
+    <button onclick="acao('instalar')">Instalar no jogo</button>
+    <button class="principal" id="bPlay" onclick="acao(E&&E.pausado?'retomar':'pausar')">Começar</button>
+  </div>
+</header>
+
+<section class="contadores">
+  <div class="cont geral">
+    <div class="anel"><svg width="96" height="96"><circle cx="48" cy="48" r="41" stroke="#2e2a20" stroke-width="8" fill="none"/>
+      <circle id="anel" cx="48" cy="48" r="41" stroke="url(#g)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="257.6" stroke-dashoffset="257.6" style="transition:stroke-dashoffset 1s"/>
+      <defs><linearGradient id="g"><stop offset="0" stop-color="#9c7330"/><stop offset="1" stop-color="#f1d08a"/></linearGradient></defs></svg><b id="cPct">0%</b></div>
+    <div><h3>Jogo dublado</h3><div class="num" id="cDub">0</div><div class="sub" id="cDubSub">de 0 falas</div></div>
+  </div>
+  <div class="cont"><h3>Conferidas no crivo</h3><div class="num" id="cConf">0</div><div class="sub">ouvidas e aprovadas</div></div>
+  <div class="cont"><h3>Velocidade</h3><div class="num" id="cVel">—</div><div class="sub">falas por hora</div></div>
+  <div class="cont"><h3>Tempo restante</h3><div class="num" id="cEta">—</div><div class="sub" id="cEtaSub">estimativa</div></div>
+  <div class="cont"><h3>Lotes prontos</h3><div class="num" id="cLotes">0</div><div class="sub" id="cLotesSub">casos e blocos</div></div>
+  <div class="cont"><h3>Esperando tradução</h3><div class="num" id="cTrad">0</div><div class="sub">falas sem legenda (Claude)</div></div>
+</section>
+
+<h2>Esteira em paralelo</h2>
+<section class="esteira" id="esteira"></section>
+
+<section class="carrossel">
+  <h2>Progresso por mesa</h2>
+  <div class="abas" id="abas"></div>
+  <div class="palco" id="palco" onmouseenter="parado=true" onmouseleave="parado=false">
+    <button class="seta e" onclick="ir(atual-1)">‹</button>
+    <div class="trilho" id="trilho"></div>
+    <button class="seta d" onclick="ir(atual+1)">›</button>
+    <div class="pontos" id="pontos"></div>
+  </div>
+</section>
+
+<section class="baixo">
+  <div class="caixa"><h2 style="margin-top:0">Diário de bordo</h2><div class="feed" id="feed"></div></div>
+  <div class="caixa legenda"><h2 style="margin-top:0">Como a esteira funciona</h2>
+    <b>Extrair</b> tira as falas em inglês do arquivo do jogo.<br>
+    <b>Mapear</b> liga cada áudio à legenda certa (ouve só quando o nome é ambíguo).<br>
+    <b>Traduzir</b> é comigo: falas que o jogo não legenda.<br>
+    <b>Voz</b> gera a fala em português com o timbre do ator original.<br>
+    <b>Crivo</b> ouve cada fala, refaz as que erraram e ajusta as pausas.<br>
+    Tudo roda ao mesmo tempo: a GPU dubla um caso enquanto os próximos são preparados. A instalação acontece com o jogo fechado.
+  </div>
+</section>
+
+<script>
+let E=null, atual=0, parado=false, mesasRender='';
+const NOME={extrair:'Extrair',mapear:'Mapear',traduzir:'Traduzir',voz:'Voz',crivo:'Crivo'};
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const anim={};
+function contar(id,valor,suf=''){
+  const el=document.getElementById(id); if(typeof valor!=='number'){el.textContent=valor;return}
+  const de=anim[id]??0; anim[id]=valor; const t0=performance.now();
+  const passo=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.innerHTML=fmt(de+(valor-de)*e)+suf;if(k<1)requestAnimationFrame(passo)};
+  requestAnimationFrame(passo);
+}
+function dur(s){if(!isFinite(s)||s<=0)return '—';const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h}<small>h</small> ${m}<small>min</small>`:`${m}<small>min</small>`}
+function meta(l){return l.etapas.mapear.status==='ok'?l.elegiveis:l.total}
+async function acao(a){await fetch('/acao/'+a,{method:'POST'});puxar()}
+function velocidade(){
+  const h=E.historico; if(h.length<3)return 0;
+  const fim=h[h.length-1]; let ini=h[0];
+  for(const p of h){if(fim[0]-p[0]<=1200){ini=p;break}}
+  const dt=fim[0]-ini[0]; return dt>60?(fim[1]-ini[1])/dt*3600:0;
+}
+function faixa(nome,icone,l,etapa,det,extra){
+  const st=l?l.etapas[etapa]:null, ativa=!!l;
+  const pct=st&&st.total?Math.min(100,st.feito/st.total*100):(ativa?3:0);
+  const desde=st&&st.desde?Math.round((E.agora-st.desde)/60):0;
+  return `<div class="faixa ${ativa?'ativa':''}"><div class="rot"><span>${nome}</span><span>${ativa?'em andamento':'livre'}</span></div>
+   <div class="lote">${l?l.titulo:'<span class="vazio">aguardando</span>'}</div>
+   <div class="det">${l?(det||'')+(st&&st.total?` · ${fmt(st.feito)}/${fmt(st.total)}`:'')+(desde?` · ${desde} min`:''):(extra||'')}</div>
+   <div class="barra"><i style="width:${pct}%"></i></div><div class="engrenagem">${icone}</div></div>`;
+}
+function render(){
+  const L=E.lotes;
+  // topo
+  const ps=document.getElementById('pStatus');
+  const algumRodando=L.some(l=>Object.values(l.etapas).some(s=>s.status==='rodando'));
+  ps.className='pilula '+(E.pausado?'parado':'vivo');
+  ps.querySelector('span').textContent=E.pausado?'Pausada':(algumRodando?'Em andamento':'Ligada');
+  document.getElementById('bPlay').textContent=E.pausado?(E.eventos.some(e=>e.txt==='Esteira em andamento')?'Retomar':'Começar'):'Pausar';
+  document.getElementById('bJogo').textContent='Pausar ao jogar: '+(E.pausar_no_jogo?'sim':'não');
+  document.getElementById('pJogo').style.display=E.jogo_aberto?'flex':'none';
+  // contadores
+  const dub=L.reduce((a,l)=>a+l.dubladas,0), alvo=L.reduce((a,l)=>a+Math.max(meta(l),l.dubladas),0);
+  const conf=L.reduce((a,l)=>a+l.conferidas,0), prontos=L.filter(l=>l.etapas.crivo.status==='ok').length;
+  const trad=L.filter(l=>l.etapas.traduzir.status==='aguardando').reduce((a,l)=>a+l.etapas.traduzir.total,0);
+  const pct=alvo?dub/alvo*100:0; const v=velocidade();
+  contar('cDub',dub); document.getElementById('cDubSub').textContent=`de ${fmt(alvo)} falas`;
+  document.getElementById('cPct').textContent=(pct<10?pct.toFixed(1):Math.round(pct))+'%';
+  document.getElementById('anel').style.strokeDashoffset=257.6*(1-pct/100);
+  contar('cConf',conf); contar('cLotes',prontos,`<small> / ${L.length}</small>`); contar('cTrad',trad);
+  document.getElementById('cVel').innerHTML=v?fmt(v):'—';
+  document.getElementById('cEta').innerHTML=v?dur((alvo-dub)/v*3600):'—';
+  document.getElementById('cEtaSub').textContent=v?'no ritmo atual':'aparece com a esteira rodando';
+  // esteira
+  const em=(et)=>L.find(l=>l.etapas[et].status==='rodando');
+  const gpus=L.filter(l=>l.etapas.voz.status==='rodando'||l.etapas.crivo.status==='rodando');
+  const gpu=gpus[0], gEt=gpu&&gpu.etapas.crivo.status==='rodando'?'crivo':'voz';
+  const gDet=gpus.length>1?`${gpus.length} casos juntos (lotes de 4 falas) · ${gpus.slice(1).map(l=>l.titulo).join(', ')}`:(gEt==='crivo'?'ouvindo e refazendo':'gerando vozes');
+  const tr=L.filter(l=>l.etapas.traduzir.status==='aguardando');
+  const inst=Object.entries(E.instalacao||{}).find(([a,i])=>i.status==='rodando');
+  const proxInst=Object.entries(E.instalacao||{}).filter(([a,i])=>i.sujo).map(([a])=>a);
+  document.getElementById('esteira').innerHTML=
+    faixa('CPU · Extração','⚙',em('extrair'),'extrair','tirando áudio do jogo')+
+    faixa('Ouvido · Mapeamento','◎',em('mapear'),'mapear','ligando áudio à legenda')+
+    faixa('GPU · '+(gpus.length>1?'Voz em lote':(gEt==='crivo'?'Crivo':'Voz')),'✦',gpu,gEt,gDet)+
+    `<div class="faixa ${tr.length?'ativa':''}"><div class="rot"><span>Claude · Tradução</span><span>${tr.length?'na fila':'livre'}</span></div>
+      <div class="lote">${tr.length?tr[0].titulo:'<span class="vazio">nada pendente</span>'}</div>
+      <div class="det">${tr.length?`${fmt(trad)} falas sem legenda em ${tr.length} lote(s)`:'falas sem legenda vêm pra cá'}</div>
+      <div class="barra"><i style="width:${tr.length?5:0}%"></i></div><div class="engrenagem">✎</div></div>`+
+    `<div class="faixa ${inst?'ativa':''}"><div class="rot"><span>Instalação</span><span>${inst?'instalando':(E.jogo_aberto?'jogo aberto':'livre')}</span></div>
+      <div class="lote">${inst?inst[0]:(proxInst.length?'Pronto para instalar':'<span class="vazio">nada novo</span>')}</div>
+      <div class="det">${proxInst.length?proxInst.join(', '):'instala sozinho ao fechar cada mesa'}</div>
+      <div class="barra"><i style="width:${inst?50:0}%"></i></div><div class="engrenagem">⬇</div></div>`;
+  // carrossel
+  const mesas=E.mesas.filter(m=>L.some(l=>l.mesa===m));
+  const assin=mesas.join('|');
+  if(assin!==mesasRender){
+    mesasRender=assin;
+    document.getElementById('abas').innerHTML=mesas.map((m,i)=>`<button class="aba" onclick="ir(${i})">${m}<span class="p"></span></button>`).join('');
+    document.getElementById('pontos').innerHTML=mesas.map((m,i)=>`<b onclick="ir(${i})"></b>`).join('');
+    document.getElementById('trilho').innerHTML=mesas.map(()=>'<div class="slide"></div>').join('');
+  }
+  const slides=document.querySelectorAll('.slide'), abas=document.querySelectorAll('.aba');
+  mesas.forEach((m,i)=>{
+    const ls=L.filter(l=>l.mesa===m);
+    const d=ls.reduce((a,l)=>a+l.dubladas,0), t=ls.reduce((a,l)=>a+Math.max(meta(l),l.dubladas),0);
+    const p=t?d/t*100:0; abas[i].querySelector('.p').style.width=p+'%';
+    const ok=ls.filter(l=>l.etapas.crivo.status==='ok').length;
+    slides[i].innerHTML=`<div class="cab"><h4>${m}</h4><span class="resumo">${ls.length} lote(s) · ${ok} pronto(s) · ${fmt(d)} de ${fmt(t)} falas</span><span class="pct">${Math.round(p)}%</span></div>
+      <div class="lotes">${ls.map(l=>{
+        const vivo=Object.values(l.etapas).some(s=>s.status==='rodando');
+        const pronto=l.etapas.crivo.status==='ok';
+        return `<div class="lt ${vivo?'vivo':''} ${pronto?'pronto':''}"><div class="t">${l.titulo}<em>${l.id.toUpperCase()}</em></div>
+          <div class="n">${fmt(l.dubladas)} / ${fmt(Math.max(meta(l),l.dubladas))}${l.instalado?` · ${fmt(l.instalado)} no jogo`:''}</div>
+          <div class="etapas">${['extrair','mapear','traduzir','voz','crivo'].map(k=>{
+            const s=l.etapas[k]; const w=s.status==='rodando'&&s.total?Math.min(100,s.feito/s.total*100):0;
+            const rot=k==='traduzir'&&s.status==='ok'&&!s.total?'—':NOME[k];
+            return `<div class="et ${s.status}" title="${NOME[k]}: ${s.status}${s.total?` (${s.feito}/${s.total})`:''}"><i style="width:${w}%"></i><span>${rot}</span></div>`}).join('')}</div></div>`}).join('')}</div>`;
+  });
+  marcarSlide();
+  // diario
+  document.getElementById('feed').innerHTML=E.eventos.slice(0,40).map(e=>{
+    const d=new Date(e.t*1000);return `<div><time>${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</time><span class="${e.tipo}">${e.txt}</span></div>`}).join('')||'<span class="vazio">nada ainda</span>';
+}
+function marcarSlide(){
+  const n=document.querySelectorAll('.slide').length; if(!n)return;
+  atual=(atual+n)%n;
+  document.getElementById('trilho').style.transform=`translateX(-${atual*100}%)`;
+  document.querySelectorAll('.aba').forEach((a,i)=>a.classList.toggle('sel',i===atual));
+  document.querySelectorAll('.pontos b').forEach((a,i)=>a.classList.toggle('sel',i===atual));
+}
+function ir(i){atual=i;marcarSlide()}
+// abre no slide da mesa em andamento e passa sozinho a cada 9 s
+let primeiro=true;
+setInterval(()=>{if(!parado&&E)ir(atual+1)},9000);
+async function puxar(){
+  try{
+    E=await (await fetch('/estado',{cache:'no-store'})).json(); render();
+    if(primeiro){primeiro=false;const ms=E.mesas.filter(m=>E.lotes.some(l=>l.mesa===m));
+      const viva=E.lotes.find(l=>l.etapas.crivo.status!=='ok'); if(viva)ir(ms.indexOf(viva.mesa));}
+  }catch(e){const ps=document.getElementById('pStatus');ps.className='pilula';ps.querySelector('span').textContent='Central desligada'}
+}
+puxar(); setInterval(puxar,3000);
+</script>
+</body>
+</html>

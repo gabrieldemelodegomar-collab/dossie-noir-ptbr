@@ -1,0 +1,7 @@
+    {"BusRouteDrawer", 0x11c1dd8, 8},
+    {"DestinationController", 0x111de00, 7},
+    {"NavigationLocation", 0x11c2100, 7},
+    {"NavigationManager", 0x11fefa4, 7},
+    {"RoadNetworkRegionManager", 0x1226420, 8},
+    {"UIMapAtlasIcon", 0x11f96ec, 13},
+    {"UIMiniMap", 0x11f9844, 21},

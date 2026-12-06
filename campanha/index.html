@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101918">
+  <meta name="description" content="Acompanhe os bastidores da dublagem PT-BR de L.A. Noire e ouça como o ritmo muda uma cena.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dossiê Noir PT-BR">
+  <meta property="og:description" content="Os bastidores de um projeto de fãs de L.A. Noire, com uma cena original para ouvir em português brasileiro.">
+  <title>Dossiê Noir PT-BR · Bastidores da dublagem</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="campanha.js" defer></script>
+  <script src="pagina.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="wrap mast">
+    <a href="#" class="brand"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Dossiê Noir <small>PT-BR</small></a>
+    <nav aria-label="Seções"><a href="#amostra">Amostra</a><a href="#andamento">Andamento</a><a href="#apoio">Apoio</a></nav>
+  </header>
+  <main id="principal">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="label">PROJETO DE FÃS · EM DESENVOLVIMENTO</p>
+        <h1>L.A. Noire<br><em>em português.</em></h1>
+        <p class="intro">Como seria ouvir cada testemunha, cada suspeito e cada pista em português brasileiro? Estou testando essa ideia no PC e revisando as falas cena por cena.</p>
+        <div class="actions"><a class="button primary" href="#amostra">Ouvir a cena</a><a class="button outline" href="#apoio">Apoiar o projeto</a></div>
+      </div>
+      <img class="hero-art" src="midia/capa.webp" width="1500" height="1000" alt="Microfone de rádio ao lado de um caderno, em um estúdio escuro." fetchpriority="high">
+    </section>
+
+    <section id="amostra" class="band">
+      <div class="wrap demo">
+        <div>
+          <p class="label">DEMONSTRAÇÃO ORIGINAL</p>
+          <h2>O último apito</h2>
+          <p>Uma testemunha ouviu o trem duas vezes. Compare os dois áudios e repare no espaço entre a pergunta e a resposta.</p>
+          <details>
+            <summary>Ler a transcrição</summary>
+            <div class="transcript">
+              <p><b>Investigador</b> Que horas o trem saiu?</p>
+              <p><b>Testemunha</b> À meia-noite. Mas eu ouvi o apito de novo, dez minutos depois.</p>
+              <p><b>Investigador</b> Tem certeza?</p>
+              <p><b>Testemunha</b> Tenho. Nessa hora, o relógio da estação parou.</p>
+            </div>
+          </details>
+        </div>
+        <div class="players">
+          <div class="take"><h3 id="bruta">Falas em sequência</h3><p>As falas entram com intervalos quase iguais.</p><audio controls preload="metadata" aria-labelledby="bruta" src="midia/falas-em-sequencia.mp3"></audio></div>
+          <div class="take adjusted"><h3 id="ajustada">Cena com ritmo ajustado</h3><p>As pausas mudam com a intenção de cada fala.</p><audio controls preload="metadata" aria-labelledby="ajustada" src="midia/ritmo-ajustado.mp3"></audio></div>
+          <p class="fine">Cena fictícia com vozes sintéticas genéricas. Ilustra a edição de ritmo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="andamento" class="wrap progress">
+      <div>
+        <p class="label">ATUALIZAÇÃO DE 6 DE DEZEMBRO DE 2026</p>
+        <h2>Do teste à revisão</h2>
+        <p>As falas dos dois primeiros casos já foram instaladas no build de teste da Steam. Estou revisando entradas atrasadas, falas que faltam e os títulos dos casos em português.</p>
+        <p>O restante do jogo está em processamento e revisão. Ainda não há versão pública nem data de lançamento.</p>
+      </div>
+      <div class="number"><strong>250</strong><span>falas instaladas nos dois primeiros casos, segundo o painel de produção</span></div>
+    </section>
+
+    <section id="apoio" class="band">
+      <div class="wrap support">
+        <div>
+          <p class="label">APOIO VOLUNTÁRIO</p>
+          <h2>Ajude a produzir a próxima cena.</h2>
+          <p>A proposta é financiar cenas originais de demonstração, gravações com vozes autorizadas e revisão de áudio. Cada atualização da campanha vai mostrar o que foi produzido e como os recursos foram usados.</p>
+          <p>O apoio é opcional e não dá acesso ao mod.</p>
+          <a class="button primary" id="donate" hidden>Contribuir com a campanha</a>
+          <p class="availability" id="donation-status">Arrecadação ainda não aberta.</p>
+        </div>
+        <div class="participate">
+          <h3>Qual versão funciona melhor?</h3>
+          <p>Compartilhe a cena e diga qual pausa fez diferença. Se você dubla, revisa texto ou testa jogos no PC, conte como gostaria de participar.</p>
+          <div class="actions">
+            <a class="button primary" id="community" hidden>Participar da conversa</a>
+            <button type="button" class="button outline" id="share" hidden>Compartilhar página</button>
+          </div>
+          <p class="fine" id="share-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>Dossiê Noir PT-BR</span><p>Projeto de fãs independente, sem vínculo com a Rockstar Games.</p></footer>
+</body>
+</html>
