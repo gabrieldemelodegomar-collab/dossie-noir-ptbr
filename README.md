@@ -10,6 +10,10 @@ Projeto de fãs de L.A. Noire para PC (Steam, build 2382). A central separa extr
 | `campanha/` | Página estática, áudios originais de demonstração, teaser, capa e textos |
 | `docs/` | Estado do trabalho e instruções de operação |
 
+## Apoie o Dossiê Noir
+
+O plano de apoio é financiar a manutenção das ferramentas de sincronização e revisão de áudio, além de demonstrações originais com vozes autorizadas. A arrecadação pelo GitHub Sponsors depende da ativação do perfil. Veja a [proposta de patrocínio](docs/patrocinio.md).
+
 ## Retomar o projeto no Windows
 
 1. Instale Python 3.11 ou 3.12, FFmpeg com `libmp3lame` e a versão Steam do jogo. Para gerar e conferir novas falas, prepare o [VoiceStudio](https://github.com/debpalash/VoiceStudio) com uma GPU CUDA e o [modelo Parakeet usado pelo reconhecimento local](https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8).
