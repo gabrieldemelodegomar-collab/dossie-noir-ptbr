@@ -1,3 +1,5 @@
+<img src="docs/imagens/logo-dossie-noir-ptbr.png" alt="Logo do Dossiê Noir PT-BR em vermelho e dourado" width="160">
+
 # Dossiê Noir PT-BR
 
 Projeto de fãs de L.A. Noire para PC (Steam, build 2382). A central separa extração, mapeamento, tradução, geração de voz, conferência e instalação. O piloto está em revisão no jogo. A [campanha](campanha/index.html) tem uma demonstração original, um teaser e os materiais de divulgação.
