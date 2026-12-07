@@ -8,7 +8,7 @@ Consulta ao painel da produção em 7 de dezembro de 2026. A esteira estava paus
 | Falas catalogadas | 17.075 |
 | Falas dubladas | 9.919 |
 | Falas conferidas pelo crivo automático | 8.869 |
-| Falas instaladas na cópia local | 9.607 |
+| Falas no arquivo de áudio instalado hoje | 1.878 |
 | Falas instaladas em Reflexo | 133 |
 | Falas instaladas em Sem Garantia | 117 |
 

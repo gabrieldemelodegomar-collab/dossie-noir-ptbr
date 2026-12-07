@@ -17,7 +17,7 @@ Contagem da central de dublagem em 7 de dezembro de 2026.
 | Falas com texto PT-BR pronto | 16.791 | 17.075 | `██████████` 98% |
 | Falas com voz gerada | 9.919 | 16.791 | `██████░░░░` 59% |
 | Falas conferidas pelo crivo automático | 8.869 | 16.791 | `█████░░░░░` 53% |
-| Falas já instaladas no jogo de teste | 9.607 | 16.791 | `██████░░░░` 57% |
+| Falas dentro do pacote de instalação atual | 1.878 | 16.791 | `█░░░░░░░░░` 11% |
 
 | Parte do jogo | Voz gerada |
 | --- | --- |
