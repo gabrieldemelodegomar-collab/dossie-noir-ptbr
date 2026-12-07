@@ -5,9 +5,9 @@
 <p align="center"><b>Legendas, fontes e dublagem em português brasileiro para L.A. Noire (PC, Steam)</b><br>
 Projeto de fãs, sem fins lucrativos · em desenvolvimento</p>
 
-<p align="center"><a href="campanha/index.html"><img src="docs/imagens/site-topo.png" alt="Página do projeto: uma pasta de caso de 1947 com o título L.A. Noire, em português do Brasil" width="820"></a></p>
+<p align="center"><a href="https://gabriel.tail39b60b.ts.net:8443/"><img src="docs/imagens/site-topo.png" alt="Página do Dossiê Noir: uma pasta de caso de 1947" width="820"></a></p>
 
-A [página do projeto](campanha/index.html) mostra o andamento, uma cena original com transcrição sincronizada (vozes sintéticas criadas do zero, sem clonar ninguém) e as formas de apoio. A cena é refeita com `campanha/cena/gerar_cena.py`.
+Na [página do projeto](https://gabriel.tail39b60b.ts.net:8443/#fita), você pode ouvir trechos dublados de **Sem Garantia** e **Reflexo** e acompanhar o andamento. O repositório também inclui uma [demonstração original](campanha/index.html) com vozes sintéticas genéricas.
 
 ## Andamento
 
@@ -19,7 +19,7 @@ Contagem da central de dublagem em 7 de dezembro de 2026.
 | Falas com texto PT-BR pronto | 16.791 | 17.075 | `██████████` 98% |
 | Falas com voz gerada | 9.919 | 16.791 | `██████░░░░` 59% |
 | Falas conferidas pelo crivo automático | 8.869 | 16.791 | `█████░░░░░` 53% |
-| Falas dentro do pacote de instalação atual | 1.878 | 16.791 | `█░░░░░░░░░` 11% |
+| Entradas de áudio no pacote Piloto 0.2 | 7.626 | 16.791 | 45% |
 
 | Parte do jogo | Voz gerada |
 | --- | --- |
@@ -34,20 +34,21 @@ Em revisão: falas atrasadas em alguns casos, documentos do mundo (fotos de pape
 
 ## Instalador
 
-O `Instalar.exe` faz tudo sozinho:
+O **Piloto 0.2** tem um instalador para Windows com o visual do site. A edição testada reúne legendas, fontes, títulos e dublagem parcial. Os documentos experimentais do cenário continuam em investigação.
 
-1. **Acha o jogo**: lê a Steam (registro e todas as bibliotecas do `libraryfolders.vdf`), procura nos discos se precisar e, em último caso, pede a pasta.
-2. **Confere a versão**: só mexe em arquivos que são o original da build 2382. Se algum já estiver modificado, manda verificar a integridade na Steam.
-3. **Guarda os originais** em `final\pc\_DossieNoir_backup` (move, sem duplicar espaço) e confere o espaço livre antes.
-4. **Monta os arquivos traduzidos** a partir do original da sua própria cópia e confere cada um por SHA-256 antes de trocar.
-5. **Cria o atalho** "L.A. Noire PT-BR" na área de trabalho, que abre o jogo com `--language french`. Nesse modo o jogo mostra as transcrições das pistas, que também estão em PT-BR.
-6. **Desinstalar** devolve os originais com um clique.
+1. Com o jogo fechado, extraia o pacote inteiro e mantenha `Instalar.exe` e a pasta `pacote` juntos. Deixe cerca de **8 GB livres** no disco do jogo.
+2. Abra o instalador. Ele procura a instalação da Steam ou permite apontar manualmente a pasta que contém `LANoire.exe`.
+3. Em **Instalar o mod**, ele verifica os arquivos-base, prepara todos os arquivos novos e confere os hashes SHA-256 antes de aplicá-los. Os originais ficam em `final\pc\_DossieNoir_backup`.
+4. Use o atalho opcional **L.A. Noire PT-BR** ou selecione **Français** no launcher para ver as transcrições das pistas em português. Para reverter, use **Restaurar originais**.
+
+A instalação e a restauração dos **12 arquivos** foram testadas em uma cópia isolada, com conferência por SHA-256.
 
 O pacote não leva nenhum arquivo inteiro do jogo: guarda só as partes que mudam, e o instalador refaz o resto a partir da cópia de quem instala.
 
 | Arquivo | Para que serve |
 | --- | --- |
 | [`instalador/Instalador.cs`](instalador/Instalador.cs) | Código do instalador (C# 5, compila com o .NET Framework que já vem no Windows) |
+| [`instalador/Instalacao.cs`](instalador/Instalacao.cs) | Validação, aplicação do mod, backup e restauração |
 | [`instalador/compilar.ps1`](instalador/compilar.ps1) | Gera `instalador/dist/Instalar.exe` |
 | [`instalador/montar_pacote.py`](instalador/montar_pacote.py) | Compara os arquivos modificados com os originais e monta a pasta `pacote/` |
 
@@ -57,7 +58,7 @@ Para montar um pacote a partir de uma instalação de trabalho:
 python -I instalador\montar_pacote.py --origem-mod "<pasta do jogo>\final\pc" --limpos <backup> --limpos <backup>\limpos --saida <saida>\pacote
 ```
 
-Depois, coloque `Instalar.exe` e a pasta `pacote` lado a lado e distribua os dois juntos. Use `--sem-audio` para um pacote só com texto, fontes e texturas.
+Coloque `Instalar.exe` e a pasta `pacote` lado a lado para testar sua montagem local. Use `--sem-audio` para um pacote só com texto, fontes e texturas.
 
 > **Sobre as vozes.** O protótipo usa clones de timbre dos atores originais e fica só no PC de quem desenvolve. Por isso não há pacote público com dublagem.
 
@@ -71,9 +72,8 @@ Depois, coloque `Instalar.exe` e a pasta `pacote` lado a lado e distribua os doi
 
 O apoio paga o computador e a energia da esteira de dublagem, a revisão de áudio e a manutenção das ferramentas. Apoiar é voluntário e não dá acesso a arquivos do jogo nem às vozes do protótipo. Veja a [proposta de patrocínio](docs/patrocinio.md).
 
-- **Pix / LivePix**: o jeito mais simples e barato para quem está no Brasil *(link em breve)*
-- **APOIA.se**: para apoio mensal *(link em breve)*
-- **GitHub Sponsors**: botão *Sponsor* no topo do repositório, quando a conta for aprovada
+- [**Apoie com R$ 1 ou mais via Pix**](https://gabriel.tail39b60b.ts.net:8443/#apoio).
+- O GitHub Sponsors ainda aguarda ativação.
 
 ## Estrutura do repositório
 

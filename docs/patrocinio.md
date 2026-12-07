@@ -21,3 +21,5 @@ O primeiro objetivo é produzir uma cena original curta e publicar um comparativ
 Os valores são propostas para configurar depois da adesão. As atualizações do projeto serão públicas.
 
 O botão do repositório está vinculado ao perfil GitHub do responsável. O GitHub Sponsors exige cadastro do recebedor e análise da plataforma antes de aceitar pagamentos.
+
+Você já pode [apoiar a partir de R$ 1 via Pix no site do projeto](https://gabriel.tail39b60b.ts.net:8443/#apoio).

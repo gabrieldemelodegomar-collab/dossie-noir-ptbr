@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Instalador Dossiê Noir PT-BR")]
 [assembly: System.Reflection.AssemblyProduct("Dossiê Noir PT-BR")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.2.0.0")]
 
 namespace DossieNoir
 {
@@ -300,42 +300,117 @@ namespace DossieNoir
         readonly string pacote;
         Manifesto man;
         string jogo;
+        bool ocupado;
         readonly Label lblJogo = new Label(), lblAviso = new Label();
         readonly Button btnInstalar = new Button(), btnDesinstalar = new Button(), btnPasta = new Button();
         readonly CheckBox chkAtalho = new CheckBox();
         readonly ProgressBar barra = new ProgressBar();
         readonly TextBox log = new TextBox();
 
-        static readonly Color Fundo = Color.FromArgb(16, 25, 24), Texto = Color.FromArgb(236, 226, 205), Ouro = Color.FromArgb(214, 170, 92), Vermelho = Color.FromArgb(178, 52, 40);
+        static readonly Color Fundo = ColorTranslator.FromHtml("#1A1410");
+        static readonly Color Papel = ColorTranslator.FromHtml("#E6DBC1");
+        static readonly Color Manila = ColorTranslator.FromHtml("#CDB27A");
+        static readonly Color Tinta = ColorTranslator.FromHtml("#221C18");
+        static readonly Color Ouro = ColorTranslator.FromHtml("#E2B867");
+        static readonly Color Carimbo = ColorTranslator.FromHtml("#A3201C");
 
         public Janela()
         {
             pacote = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pacote");
             Text = "Dossiê Noir PT-BR · Instalador";
-            ClientSize = new Size(640, 470); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
-            StartPosition = FormStartPosition.CenterScreen; BackColor = Fundo; ForeColor = Texto; Font = new Font("Segoe UI", 9.5f);
-            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+            ClientSize = new Size(820, 653);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            StartPosition = FormStartPosition.CenterScreen;
+            BackColor = Fundo;
+            ForeColor = Papel;
+            Font = new Font("Segoe UI", 10f);
+            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
-            var titulo = new Label { Text = "DOSSIÊ NOIR", Font = new Font("Georgia", 22f, FontStyle.Bold), ForeColor = Ouro, AutoSize = true, Location = new Point(22, 16) };
-            var sub = new Label { Text = "Legendas, fontes e dublagem PT-BR para L.A. Noire (Steam)", AutoSize = true, Location = new Point(25, 58) };
-            lblJogo.SetBounds(25, 92, 470, 40); lblJogo.Text = "Procurando o jogo...";
-            Botao(btnPasta, "Escolher pasta", 505, 92, 110); btnPasta.Click += delegate { EscolherPasta(); };
-            lblAviso.SetBounds(25, 136, 590, 36); lblAviso.ForeColor = Ouro;
-            chkAtalho.Text = "Criar atalho na área de trabalho (abre o jogo em francês, que mostra as transcrições das pistas em PT-BR)";
-            chkAtalho.SetBounds(25, 174, 600, 36); chkAtalho.Checked = true;
-            Botao(btnInstalar, "Instalar", 25, 216, 180); btnInstalar.BackColor = Vermelho; btnInstalar.Click += delegate { Rodar(Instalar); };
-            Botao(btnDesinstalar, "Desinstalar (voltar ao original)", 215, 216, 240); btnDesinstalar.Click += delegate { Rodar(Desinstalar); };
-            barra.SetBounds(25, 262, 590, 14);
-            log.SetBounds(25, 286, 590, 164); log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical;
-            log.BackColor = Color.FromArgb(10, 16, 15); log.ForeColor = Texto; log.BorderStyle = BorderStyle.FixedSingle; log.Font = new Font("Consolas", 9f);
-            Controls.AddRange(new Control[] { titulo, sub, lblJogo, btnPasta, lblAviso, chkAtalho, btnInstalar, btnDesinstalar, barra, log });
+            var pasta = new Panel { Bounds = new Rectangle(24, 22, 772, 198), BackColor = Manila };
+            var foto = new PictureBox {
+                Bounds = new Rectangle(522, 17, 233, 163),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Tinta,
+                Image = Imagem("DossieNoir.Microfone")
+            };
+            var logo = new PictureBox {
+                Bounds = new Rectangle(16, 20, 80, 80),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Image = Imagem("DossieNoir.Logo")
+            };
+            pasta.Controls.AddRange(new Control[] {
+                foto, logo,
+                Rotulo("DOSSIÊ NOIR PT-BR", 111, 22, 380, 29, new Font("Consolas", 12f, FontStyle.Bold), Tinta),
+                Rotulo("L.A. Noire em\nportuguês.", 108, 52, 403, 100, new Font("Georgia", 28f), Tinta),
+                Rotulo("STEAM PARA WINDOWS  ·  EDIÇÃO PILOTO", 111, 163, 397, 23, new Font("Consolas", 10f, FontStyle.Bold), Tinta)
+            });
+
+            var tituloJogo = Rotulo("PASTA DO JOGO", 26, 240, 200, 21, new Font("Consolas", 10f, FontStyle.Bold), Ouro);
+            lblJogo.SetBounds(26, 267, 567, 44);
+            lblJogo.AutoEllipsis = true;
+            lblJogo.Text = "Procurando a instalação da Steam…";
+            Botao(btnPasta, "Escolher pasta", 618, 268, 176);
+            btnPasta.Click += delegate { EscolherPasta(); };
+
+            lblAviso.SetBounds(26, 321, 768, 31);
+            lblAviso.ForeColor = Ouro;
+            chkAtalho.Text = "Criar atalho com o idioma francês para exibir as transcrições em PT-BR";
+            chkAtalho.SetBounds(25, 357, 760, 27);
+            chkAtalho.Checked = true;
+            Botao(btnInstalar, "INSTALAR O MOD", 26, 398, 257);
+            btnInstalar.BackColor = Carimbo;
+            btnInstalar.ForeColor = Color.White;
+            btnInstalar.Click += delegate { Rodar(Instalar); };
+            Botao(btnDesinstalar, "Restaurar originais", 296, 398, 215);
+            btnDesinstalar.Click += delegate { Rodar(Desinstalar); };
+            btnInstalar.Enabled = btnDesinstalar.Enabled = false;
+
+            var tituloRegistro = Rotulo("REGISTRO DA INSTALAÇÃO", 26, 464, 450, 23, new Font("Consolas", 10f, FontStyle.Bold), Ouro);
+            barra.SetBounds(26, 493, 768, 12);
+            barra.AccessibleName = "Progresso da instalação";
+            log.SetBounds(26, 519, 768, 108);
+            log.Multiline = true;
+            log.ReadOnly = true;
+            log.ScrollBars = ScrollBars.Vertical;
+            log.BackColor = ColorTranslator.FromHtml("#100C09");
+            log.ForeColor = Papel;
+            log.BorderStyle = BorderStyle.FixedSingle;
+            log.Font = new Font("Consolas", 9.5f);
+            log.AccessibleName = "Registro da instalação";
+            Controls.AddRange(new Control[] { pasta, tituloJogo, lblJogo, btnPasta, lblAviso, chkAtalho,
+                                               btnInstalar, btnDesinstalar, tituloRegistro, barra, log });
+            FormClosing += delegate(object sender, FormClosingEventArgs e) {
+                if (!ocupado) return;
+                e.Cancel = true;
+                MessageBox.Show(this, "Aguarde o fim da operação para fechar o instalador.", Text);
+            };
             Shown += delegate { Iniciar(); };
+        }
+
+        static Label Rotulo(string texto, int x, int y, int w, int h, Font fonte, Color cor)
+        {
+            return new Label { Text = texto, Bounds = new Rectangle(x, y, w, h),
+                               Font = fonte, ForeColor = cor, BackColor = Color.Transparent };
+        }
+
+        static Image Imagem(string nome)
+        {
+            using (var recurso = typeof(Janela).Assembly.GetManifestResourceStream(nome))
+            using (var imagem = Image.FromStream(recurso))
+                return new Bitmap(imagem);
         }
 
         void Botao(Button b, string t, int x, int y, int w)
         {
-            b.Text = t; b.SetBounds(x, y, w, 34); b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Ouro;
-            b.BackColor = Color.FromArgb(32, 44, 42); b.ForeColor = Texto; b.Cursor = Cursors.Hand;
+            b.Text = t;
+            b.SetBounds(x, y, w, 40);
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderColor = Ouro;
+            b.BackColor = ColorTranslator.FromHtml("#34251A");
+            b.ForeColor = Papel;
+            b.Cursor = Cursors.Hand;
         }
 
         void Log(string s)
@@ -362,20 +437,28 @@ namespace DossieNoir
             }
             else
             {
-                man = Manifesto.Ler(mpath);
-                Log(man.Nome + " versão " + man.Versao + " · " + man.Arquivos.Count + " arquivos do jogo a atualizar");
-                if (man.Uso == "pessoal") lblAviso.Text = "Pacote de uso pessoal (vozes de protótipo). Não compartilhe este pacote.";
+                try
+                {
+                    var manifesto = Manifesto.Ler(mpath);
+                    Instalacao.Verificar(manifesto, pacote);
+                    man = manifesto;
+                    Log(man.Nome + " · " + man.Versao + " · " + man.Arquivos.Count + " arquivos do jogo");
+                    lblAviso.Text = "Uso pessoal · Legendas, fontes, títulos e dublagem parcial.";
+                }
+                catch (Exception erro) { Log("Pacote inválido: " + erro.Message); }
             }
             new Thread(() =>
             {
                 var p = Jogo.Procurar(Log);
-                BeginInvoke(new Action(() => DefinirJogo(p)));
+                if (!IsDisposed) BeginInvoke(new Action(() => { if (jogo == null) DefinirJogo(p); }));
             }) { IsBackground = true }.Start();
         }
 
         void DefinirJogo(string p)
         {
             jogo = p;
+            btnInstalar.Enabled = p != null && man != null;
+            btnDesinstalar.Enabled = false;
             if (p == null) { lblJogo.Text = "Não achei o L.A. Noire. Clique em \"Escolher pasta\" e aponte a pasta onde está o LANoire.exe."; return; }
             lblJogo.Text = "Jogo encontrado:\n" + p;
             Log("Jogo: " + p);
@@ -392,13 +475,15 @@ namespace DossieNoir
             }
         }
 
-        string PastaBackup() { return Path.Combine(jogo, "final", "pc", "_DossieNoir_backup"); }
+        string PastaBackup() { return Instalacao.PastaBackup(jogo); }
 
         void Rodar(Action acao)
         {
             if (jogo == null) { MessageBox.Show(this, "Escolha a pasta do jogo primeiro.", Text); return; }
             if (Jogo.Aberto()) { MessageBox.Show(this, "Feche o L.A. Noire antes de continuar.", Text); return; }
-            btnInstalar.Enabled = btnDesinstalar.Enabled = btnPasta.Enabled = false;
+            ocupado = true;
+            Progresso(0);
+            btnInstalar.Enabled = btnDesinstalar.Enabled = btnPasta.Enabled = chkAtalho.Enabled = false;
             new Thread(() =>
             {
                 try { acao(); }
@@ -407,9 +492,10 @@ namespace DossieNoir
                 {
                     BeginInvoke(new Action(() =>
                     {
-                        btnInstalar.Enabled = man != null; btnPasta.Enabled = true;
+                        ocupado = false;
+                        btnInstalar.Enabled = man != null;
+                        btnPasta.Enabled = chkAtalho.Enabled = true;
                         btnDesinstalar.Enabled = File.Exists(Path.Combine(PastaBackup(), "instalado.json"));
-                        Progresso(0);
                     }));
                 }
             }) { IsBackground = true }.Start();
@@ -417,71 +503,20 @@ namespace DossieNoir
 
         void Instalar()
         {
-            var bk = PastaBackup();
-            Directory.CreateDirectory(bk);
-            // 1. Confere todos os arquivos antes de mexer em qualquer um.
-            var origens = new Dictionary<Arquivo, string>();
-            long precisa = 0;
-            foreach (var a in man.Arquivos)
+            Instalacao.Aplicar(jogo, pacote, man, Log, Progresso);
+            if (chkAtalho.Checked)
             {
-                var alvo = Path.Combine(jogo, a.Alvo.Replace('/', '\\'));
-                var guardado = Path.Combine(bk, Path.GetFileName(alvo));
-                Log("Conferindo " + Path.GetFileName(alvo) + "...");
-                if (File.Exists(guardado) && Pacotes.Assinatura(guardado) == a.OriginalAssinatura) origens[a] = guardado;
-                else if (File.Exists(alvo) && Pacotes.Assinatura(alvo) == a.OriginalAssinatura) { origens[a] = null; }
-                else throw new Exception(Path.GetFileName(alvo) + " não é o original da versão 2382 e não há backup dele.\n\n" +
-                                         "Na Steam: botão direito no L.A. Noire > Propriedades > Arquivos instalados > Verificar integridade. Depois rode o instalador de novo.");
-                precisa += a.NovoTamanho;
+                try { CriarAtalho(); }
+                catch (Exception e) { Log("O mod foi instalado. O atalho não pôde ser criado: " + e.Message); }
             }
-            var livre = new DriveInfo(Path.GetPathRoot(jogo)).AvailableFreeSpace;
-            if (livre < precisa + 512L * 1024 * 1024)
-                throw new Exception(string.Format("Falta espaço no disco do jogo: precisa de {0:0.0} GB livres, há {1:0.0} GB.", precisa / 1e9, livre / 1e9));
-
-            // 2. Guarda o original (move, sem copiar) e monta o novo a partir dele.
-            int n = 0;
-            foreach (var a in man.Arquivos)
-            {
-                n++;
-                var alvo = Path.Combine(jogo, a.Alvo.Replace('/', '\\'));
-                var nome = Path.GetFileName(alvo);
-                var guardado = Path.Combine(bk, nome);
-                if (origens[a] == null) { if (File.Exists(guardado)) File.Delete(guardado); File.Move(alvo, guardado); }
-                Log(string.Format("[{0}/{1}] Instalando {2} ({3} trocas)...", n, man.Arquivos.Count, nome, a.Entradas.Count));
-                var tmp = alvo + ".dossie_tmp";
-                int idx = n;
-                Action<double> prog = v => Progresso((idx - 1 + v) / man.Arquivos.Count);
-                var sha = a.Tipo == "wad" ? Pacotes.RefazerWad(guardado, tmp, a, pacote, prog) : Pacotes.RefazerBig(guardado, tmp, a, pacote, prog);
-                if (sha != a.NovoSha256) { File.Delete(tmp); throw new Exception(nome + ": o arquivo montado não confere. Nada foi trocado neste arquivo; o original está em " + bk); }
-                if (File.Exists(alvo)) File.Delete(alvo);
-                File.Move(tmp, alvo);
-            }
-            File.WriteAllText(Path.Combine(bk, "instalado.json"),
-                new JavaScriptSerializer().Serialize(new { versao = man.Versao, data = DateTime.Now.ToString("s"), arquivos = man.Arquivos.Select(a => a.Alvo).ToArray() }), Encoding.UTF8);
-            if (chkAtalho.Checked) CriarAtalho();
-            Progresso(1);
-            Log("Pronto! Originais guardados em " + bk);
-            Log("Abra pelo atalho \"L.A. Noire PT-BR\" ou coloque --language french nas opções de inicialização da Steam.");
-            BeginInvoke(new Action(() => MessageBox.Show(this, "Dossiê Noir PT-BR instalado.\n\nAbra o jogo pelo atalho \"L.A. Noire PT-BR\" na área de trabalho.", Text)));
+            Log("Instalação concluída. Os originais estão em " + PastaBackup());
+            Log("Use Français no launcher para exibir as transcrições em PT-BR.");
         }
 
         void Desinstalar()
         {
-            var bk = PastaBackup();
-            var reg = Path.Combine(bk, "instalado.json");
-            if (!File.Exists(reg)) { Log("Não há instalação do Dossiê Noir nesta pasta."); return; }
-            foreach (var f in Directory.GetFiles(bk, "*.pc"))
-            {
-                var alvo = Path.Combine(jogo, "final", "pc", Path.GetFileName(f));
-                Log("Restaurando " + Path.GetFileName(f) + "...");
-                if (File.Exists(alvo)) File.Delete(alvo);
-                File.Move(f, alvo);
-            }
-            File.Delete(reg);
-            try { Directory.Delete(bk); } catch { }
-            var atalho = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "L.A. Noire PT-BR.lnk");
-            if (File.Exists(atalho)) File.Delete(atalho);
-            Log("Jogo voltou ao original.");
-            BeginInvoke(new Action(() => MessageBox.Show(this, "Pronto: o L.A. Noire voltou aos arquivos originais.", Text)));
+            Instalacao.Restaurar(jogo, Log);
+            Log("Arquivos originais restaurados.");
         }
 
         void CriarAtalho()
@@ -508,13 +543,21 @@ namespace DossieNoir
         {
             var pac = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pacote");
             var m = Manifesto.Ler(Path.Combine(pac, "manifesto.json"));
+            Instalacao.Verificar(m, pac);
             int erros = 0;
+            if (Path.GetFullPath(limpos).TrimEnd(Path.DirectorySeparatorChar).Equals(Path.GetFullPath(saida).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase))
+                throw new IOException("Escolha uma pasta de saída diferente da pasta dos originais.");
             Directory.CreateDirectory(saida);
             foreach (var a in m.Arquivos)
             {
                 var nome = Path.GetFileName(a.Alvo);
                 var orig = Path.Combine(limpos, nome);
-                if (!File.Exists(orig)) continue;
+                if (!File.Exists(orig))
+                {
+                    Console.Error.WriteLine("Original ausente: " + nome);
+                    erros++;
+                    continue;
+                }
                 var assin = Pacotes.Assinatura(orig) == a.OriginalAssinatura;
                 var dst = Path.Combine(saida, nome);
                 var sw = Stopwatch.StartNew();
@@ -530,9 +573,18 @@ namespace DossieNoir
         static int Main(string[] args)
         {
             if (args.Length == 3 && args[0] == "--conferir") return Conferir(args[1], args[2]);
-            Application.EnableVisualStyles();
-            Application.Run(new Janela());
-            return 0;
+            using (var unico = new Mutex(false, "DossieNoirInstalador.Piloto"))
+            {
+                if (!unico.WaitOne(0)) { MessageBox.Show("O instalador do Dossiê Noir já está aberto."); return 1; }
+                try
+                {
+                    Application.EnableVisualStyles();
+                    Application.SetCompatibleTextRenderingDefault(false);
+                    Application.Run(new Janela());
+                    return 0;
+                }
+                finally { unico.ReleaseMutex(); }
+            }
         }
 
     }
