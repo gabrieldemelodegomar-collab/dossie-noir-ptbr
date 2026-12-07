@@ -3,89 +3,199 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101918">
-  <meta name="description" content="Acompanhe os bastidores da dublagem PT-BR de L.A. Noire e ouça como o ritmo muda uma cena.">
+  <meta name="theme-color" content="#1a1410">
+  <meta name="description" content="Dossiê Noir PT-BR: legendas, fontes e dublagem em português brasileiro para L.A. Noire no PC. Acompanhe o andamento, ouça uma cena e ajude com a sua voz.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dossiê Noir PT-BR">
-  <meta property="og:description" content="Os bastidores de um projeto de fãs de L.A. Noire, com uma cena original para ouvir em português brasileiro.">
-  <title>Dossiê Noir PT-BR · Bastidores da dublagem</title>
+  <meta property="og:description" content="L.A. Noire em português do Brasil. Projeto de fãs, em andamento.">
+  <meta property="og:image" content="midia/capa.webp">
+  <title>Dossiê Noir PT-BR · L.A. Noire em português do Brasil</title>
+  <link rel="icon" href="../docs/imagens/logo-dossie-noir-ptbr.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="estilo.css">
   <script src="campanha.js" defer></script>
   <script src="pagina.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#principal">Ir para o conteúdo</a>
-  <header class="wrap mast">
-    <a href="#" class="brand"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Dossiê Noir <small>PT-BR</small></a>
-    <nav aria-label="Seções"><a href="#amostra">Amostra</a><a href="#andamento">Andamento</a><a href="#apoio">Apoio</a></nav>
+  <a class="pular" href="#principal">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <a class="placa" href="#">Dossiê Noir <span>PT-BR</span></a>
+    <nav aria-label="Seções">
+      <a href="#relatorio">Andamento</a>
+      <a href="#fita">Ouvir</a>
+      <a href="#vozes">Vozes</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#apoio">Apoiar</a>
+    </nav>
   </header>
+
   <main id="principal">
-    <section class="hero wrap">
-      <div class="hero-text">
-        <p class="label">PROJETO DE FÃS · EM DESENVOLVIMENTO</p>
-        <h1>L.A. Noire<br><em>em português.</em></h1>
-        <p class="intro">Como seria ouvir cada testemunha, cada suspeito e cada pista em português brasileiro? Estou testando essa ideia no PC e revisando as falas cena por cena.</p>
-        <div class="actions"><a class="button primary" href="#amostra">Ouvir a cena</a><a class="button outline" href="#apoio">Apoiar o projeto</a></div>
-      </div>
-      <img class="hero-art" src="midia/capa.webp" width="1500" height="1000" alt="Microfone de rádio ao lado de um caderno, em um estúdio escuro." fetchpriority="high">
-    </section>
 
-    <section id="amostra" class="band">
-      <div class="wrap demo">
-        <div>
-          <p class="label">DEMONSTRAÇÃO ORIGINAL</p>
-          <h2>O último apito</h2>
-          <p>Uma testemunha ouviu o trem duas vezes. Compare os dois áudios e repare no espaço entre a pergunta e a resposta.</p>
-          <details>
-            <summary>Ler a transcrição</summary>
-            <div class="transcript">
-              <p><b>Investigador</b> Que horas o trem saiu?</p>
-              <p><b>Testemunha</b> À meia-noite. Mas eu ouvi o apito de novo, dez minutos depois.</p>
-              <p><b>Investigador</b> Tem certeza?</p>
-              <p><b>Testemunha</b> Tenho. Nessa hora, o relógio da estação parou.</p>
+    <!-- Capa: a pasta do caso -->
+    <section class="capa" aria-labelledby="titulo">
+      <div class="pasta">
+        <p class="aba">Caso nº 1947 · PT-BR</p>
+        <div class="pasta-miolo">
+          <div class="pasta-texto">
+            <p class="datilo">Departamento de Fãs · Divisão de Dublagem</p>
+            <h1 id="titulo">L.A.&nbsp;Noire, em português do Brasil.</h1>
+            <p class="lead">Cada testemunha, cada suspeito, cada pista. Estamos traduzindo, dublando e sincronizando o jogo inteiro, cena por cena, com ferramentas abertas e vozes de gente que topou participar.</p>
+            <div class="acoes">
+              <a class="botao botao-carimbo" href="#fita">Ouvir uma cena</a>
+              <a class="botao botao-linha" href="#vozes">Quero dar minha voz</a>
             </div>
-          </details>
-        </div>
-        <div class="players">
-          <div class="take"><h3 id="bruta">Falas em sequência</h3><p>As falas entram com intervalos quase iguais.</p><audio controls preload="metadata" aria-labelledby="bruta" src="midia/falas-em-sequencia.mp3"></audio></div>
-          <div class="take adjusted"><h3 id="ajustada">Cena com ritmo ajustado</h3><p>As pausas mudam com a intenção de cada fala.</p><audio controls preload="metadata" aria-labelledby="ajustada" src="midia/ritmo-ajustado.mp3"></audio></div>
-          <p class="fine">Cena fictícia com vozes sintéticas genéricas. Ilustra a edição de ritmo.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="andamento" class="wrap progress">
-      <div>
-        <p class="label">ATUALIZAÇÃO DE 6 DE DEZEMBRO DE 2026</p>
-        <h2>Do teste à revisão</h2>
-        <p>As falas dos dois primeiros casos já foram instaladas no build de teste da Steam. Estou revisando entradas atrasadas, falas que faltam e os títulos dos casos em português.</p>
-        <p>O restante do jogo está em processamento e revisão. Ainda não há versão pública nem data de lançamento.</p>
-      </div>
-      <div class="number"><strong>250</strong><span>falas instaladas nos dois primeiros casos, segundo o painel de produção</span></div>
-    </section>
-
-    <section id="apoio" class="band">
-      <div class="wrap support">
-        <div>
-          <p class="label">APOIO VOLUNTÁRIO</p>
-          <h2>Ajude a produzir a próxima cena.</h2>
-          <p>A proposta é financiar cenas originais de demonstração, gravações com vozes autorizadas e revisão de áudio. Cada atualização da campanha vai mostrar o que foi produzido e como os recursos foram usados.</p>
-          <p>O apoio é opcional e não dá acesso ao mod.</p>
-          <a class="button primary" id="donate" hidden>Contribuir com a campanha</a>
-          <p class="availability" id="donation-status">Arrecadação ainda não aberta.</p>
-        </div>
-        <div class="participate">
-          <h3>Qual versão funciona melhor?</h3>
-          <p>Compartilhe a cena e diga qual pausa fez diferença. Se você dubla, revisa texto ou testa jogos no PC, conte como gostaria de participar.</p>
-          <div class="actions">
-            <a class="button primary" id="community" hidden>Participar da conversa</a>
-            <button type="button" class="button outline" id="share" hidden>Compartilhar página</button>
           </div>
-          <p class="fine" id="share-status" role="status"></p>
+          <figure class="foto">
+            <span class="clipe" aria-hidden="true"></span>
+            <img src="midia/capa.webp" width="1500" height="1000" alt="Microfone de rádio antigo sobre uma mesa, sob a luz de um abajur." fetchpriority="high">
+            <figcaption>Prova nº 1: o microfone.</figcaption>
+          </figure>
+        </div>
+        <p class="carimbo carimbo-capa" aria-label="Situação: em andamento">Em andamento</p>
+      </div>
+    </section>
+
+    <!-- Relatório de andamento -->
+    <section id="relatorio" class="secao" aria-labelledby="t-relatorio">
+      <article class="folha relatorio">
+        <header class="folha-cabeca">
+          <h2 id="t-relatorio">Relatório de andamento</h2>
+          <dl class="campos">
+            <div><dt>Data</dt><dd>7 de dezembro de 2026</dd></div>
+            <div><dt>Falas no jogo</dt><dd>17.075</dd></div>
+            <div><dt>Com texto em PT-BR</dt><dd>16.791</dd></div>
+            <div><dt>Com voz gerada</dt><dd>9.919 <small>(59%)</small></dd></div>
+            <div><dt>Conferidas pelo crivo</dt><dd>8.869</dd></div>
+          </dl>
+        </header>
+
+        <table class="livro">
+          <caption>Falas com voz, por divisão do jogo, na ordem da carreira do detetive.</caption>
+          <thead><tr><th scope="col">Divisão</th><th scope="col">Falas</th><th scope="col">Progresso</th><th scope="col">Situação</th></tr></thead>
+          <tbody id="livro-corpo"></tbody>
+        </table>
+
+        <div class="anotacoes">
+          <h3>Já resolvido</h3>
+          <ul>
+            <li>Todo o texto do jogo e dos DLCs em português, com uma tradução revisada.</li>
+            <li>Fontes do jogo redesenhadas com <b>ã</b> e <b>õ</b> de verdade.</li>
+            <li>Caderno, carimbos, menus, títulos dos casos e manchetes de jornal em português.</li>
+            <li>Cada fala encaixada no tempo e nas pausas do ator, para a boca não mexer em silêncio.</li>
+            <li>Números, placas e horários lidos por extenso, do jeito que a gente fala.</li>
+          </ul>
+          <h3>Ainda em investigação</h3>
+          <ul>
+            <li>Algumas falas entram atrasadas em casos específicos.</li>
+            <li>Documentos fotografados no cenário continuam em inglês.</li>
+            <li>Um travamento ligado ao pacote de documentos.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Fita de áudio -->
+    <section id="fita" class="secao" aria-labelledby="t-fita">
+      <div class="fita">
+        <div class="fita-cabeca">
+          <h2 id="t-fita">Fita nº 312: a chave do quarto</h2>
+          <p>Uma cena original escrita para o projeto, interpretada por vozes sintéticas criadas do zero. Toque a fita ou clique numa fala para ir direto a ela.</p>
+        </div>
+        <div class="gravador">
+          <div class="bobinas" aria-hidden="true"><span class="bobina"></span><span class="bobina"></span></div>
+          <div class="controle">
+            <button type="button" class="tocar" id="tocar" aria-controls="cena-audio">Tocar a fita</button>
+            <div class="trilho" id="trilho" role="slider" tabindex="0" aria-label="Posição na fita" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0" aria-valuetext="0 segundos"><span id="trilho-feito"></span></div>
+            <p class="tempo"><span id="tempo-atual">0:00</span> / <span id="tempo-total">0:33</span></p>
+          </div>
+          <audio id="cena-audio" preload="metadata" src="midia/cena/cena-completa.mp3"></audio>
+        </div>
+        <ol class="transcricao" id="transcricao" aria-label="Transcrição da cena"></ol>
+        <p class="nota">Vozes geradas por síntese, sem cópia de nenhum ator. A dublagem pública do jogo vai usar vozes de voluntários que autorizarem.</p>
+
+        <details class="antes-depois">
+          <summary>Antes e depois do ajuste de ritmo</summary>
+          <p>A mesma conversa curta, primeiro com as falas coladas uma na outra, depois com as pausas ajustadas à intenção de cada fala.</p>
+          <div class="par">
+            <figure><figcaption>Falas em sequência</figcaption><audio controls preload="none" src="midia/falas-em-sequencia.mp3"></audio></figure>
+            <figure><figcaption>Ritmo ajustado</figcaption><audio controls preload="none" src="midia/ritmo-ajustado.mp3"></audio></figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Convocação de vozes -->
+    <section id="vozes" class="secao" aria-labelledby="t-vozes">
+      <article class="boletim">
+        <p class="boletim-topo">Boletim interno · circular para toda a divisão</p>
+        <h2 id="t-vozes">Procuram-se vozes.</h2>
+        <p>A dublagem que vai para o público precisa de gente de verdade. Se você dubla, faz locução, teatro, ou simplesmente tem uma voz que combina com um detetive cansado, uma cantora de boate ou um policial de bairro, a gente quer ouvir.</p>
+        <div class="boletim-colunas">
+          <div>
+            <h3>Papéis mais urgentes</h3>
+            <ul class="papeis">
+              <li><b>O detetive</b> voz firme, contida, de quem pensa antes de falar</li>
+              <li><b>Os parceiros</b> quatro vozes masculinas, do jovem ao veterano</li>
+              <li><b>Testemunhas e suspeitas</b> vozes femininas de todas as idades</li>
+              <li><b>Rádio da central</b> voz de despacho, seca e rápida</li>
+              <li><b>Gente da rua</b> centenas de falas curtas, ótimo para começar</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Como funciona</h3>
+            <ol class="passos">
+              <li>Você manda uma amostra de 30 segundos lendo um trecho que a gente envia.</li>
+              <li>Escolhemos juntos o personagem e você autoriza o uso da sua voz por escrito.</li>
+              <li>Você grava em casa, no seu ritmo. A central encaixa as falas no tempo da cena.</li>
+              <li>Seu nome entra nos créditos do mod e do site.</li>
+            </ol>
+          </div>
+        </div>
+        <a class="botao botao-carimbo" id="link-voluntarios" href="#">Me candidatar</a>
+      </article>
+    </section>
+
+    <!-- Instalação -->
+    <section id="instalar" class="secao" aria-labelledby="t-instalar">
+      <article class="folha carbono">
+        <h2 id="t-instalar">Como instalar</h2>
+        <p>O instalador faz o serviço sozinho. Você só precisa do L.A. Noire original da Steam.</p>
+        <ol class="passos passos-grandes">
+          <li><b>Baixe e extraia</b> a pasta do Dossiê Noir. O <code>Instalar.exe</code> e a pasta <code>pacote</code> ficam lado a lado.</li>
+          <li><b>Abra o Instalar.exe.</b> Ele acha o jogo pela Steam ou nos seus discos e confere se os arquivos são os originais.</li>
+          <li><b>Clique em Instalar.</b> Os originais ficam guardados e cada arquivo novo é conferido antes de entrar no lugar.</li>
+          <li><b>Jogue pelo atalho</b> "L.A. Noire PT-BR" na área de trabalho. Para voltar ao original, use Desinstalar.</li>
+        </ol>
+        <p class="aviso"><b>Ainda não há pacote público.</b> O instalador e as ferramentas já estão abertos no GitHub. O pacote com legendas e vozes autorizadas sai quando o primeiro caso estiver completo.</p>
+        <a class="botao botao-linha botao-escuro" id="link-repo" href="#">Ver o código no GitHub</a>
+      </article>
+    </section>
+
+    <!-- Apoio -->
+    <section id="apoio" class="secao" aria-labelledby="t-apoio">
+      <div class="apoio">
+        <div>
+          <h2 id="t-apoio">Mantenha a investigação aberta.</h2>
+          <p>O Dossiê Noir é feito nas horas vagas, sem fins lucrativos. O apoio paga gravações com vozes autorizadas, revisão de áudio e a manutenção das ferramentas. Cada rodada de apoio ganha uma prestação de contas pública.</p>
+          <p class="miudo">Apoiar é voluntário e não dá acesso a arquivos do jogo.</p>
+        </div>
+        <div class="formas">
+          <a class="forma" id="apoio-pix" hidden><b>Pix</b><span>Qualquer valor, na hora, sem taxa para você</span></a>
+          <a class="forma" id="apoio-apoiase" hidden><b>APOIA.se</b><span>Apoio mensal, com prestação de contas</span></a>
+          <a class="forma" id="apoio-sponsors" hidden><b>GitHub Sponsors</b><span>Para quem está fora do Brasil</span></a>
+          <p class="em-breve" id="apoio-em-breve">As formas de apoio abrem em breve. Até lá, a melhor ajuda é compartilhar a cena e mandar sua voz.</p>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap foot"><span>Dossiê Noir PT-BR</span><p>Projeto de fãs independente, sem vínculo com a Rockstar Games.</p></footer>
+
+  <footer class="rodape">
+    <p class="placa">Dossiê Noir <span>PT-BR</span></p>
+    <p>Projeto de fãs independente, sem vínculo com a Rockstar Games ou a Take-Two Interactive. L.A. Noire é marca dos seus donos. É preciso ter o jogo original.</p>
+    <p>Texto-base com créditos às traduções de fãs da Tribo Gamer/GGames e à revisão do Senazz.</p>
+  </footer>
 </body>
 </html>

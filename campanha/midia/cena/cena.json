@@ -1,0 +1,62 @@
+{
+ "titulo": "A chave do quarto 312",
+ "duracao": 33.09,
+ "falas": [
+  {
+   "quem": "Detetive Moreira",
+   "texto": "O porteiro jura que a senhora desceu às onze. O elevador diz meia-noite.",
+   "arquivo": "midia/cena/01_moreira.mp3",
+   "inicio": 0.0,
+   "duracao": 4.48
+  },
+  {
+   "quem": "Sra. Albuquerque",
+   "texto": "Elevadores não falam, detetive.",
+   "arquivo": "midia/cena/02_albuquerque.mp3",
+   "inicio": 5.18,
+   "duracao": 2.16
+  },
+  {
+   "quem": "Detetive Moreira",
+   "texto": "Este fala. Tem um ponteiro de bronze que trava quando alguém para entre os andares.",
+   "arquivo": "midia/cena/03_moreira.mp3",
+   "inicio": 8.24,
+   "duracao": 5.2
+  },
+  {
+   "quem": "Parceiro Lino",
+   "texto": "Travou no terceiro, chefe. Bem na altura do trezentos e doze.",
+   "arquivo": "midia/cena/04_lino.mp3",
+   "inicio": 14.04,
+   "duracao": 3.76
+  },
+  {
+   "quem": "Sra. Albuquerque",
+   "texto": "Eu estava procurando a minha chave. Só isso.",
+   "arquivo": "midia/cena/05_albuquerque.mp3",
+   "inicio": 18.9,
+   "duracao": 2.84
+  },
+  {
+   "quem": "Detetive Moreira",
+   "texto": "A sua chave estava no bolso do morto.",
+   "arquivo": "midia/cena/06_moreira.mp3",
+   "inicio": 22.54,
+   "duracao": 2.36
+  },
+  {
+   "quem": "Sra. Albuquerque",
+   "texto": "Então alguém colocou ela lá.",
+   "arquivo": "midia/cena/07_albuquerque.mp3",
+   "inicio": 26.7,
+   "duracao": 2.08
+  },
+  {
+   "quem": "Parceiro Lino",
+   "texto": "Ou alguém esqueceu de tirar.",
+   "arquivo": "midia/cena/08_lino.mp3",
+   "inicio": 29.68,
+   "duracao": 1.91
+  }
+ ]
+}

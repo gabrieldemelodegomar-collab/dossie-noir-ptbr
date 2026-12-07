@@ -5,7 +5,9 @@
 <p align="center"><b>Legendas, fontes e dublagem em português brasileiro para L.A. Noire (PC, Steam)</b><br>
 Projeto de fãs, sem fins lucrativos · em desenvolvimento</p>
 
-<p align="center"><a href="campanha/index.html"><img src="docs/imagens/site-topo.png" alt="Página do projeto: L.A. Noire em português" width="820"></a></p>
+<p align="center"><a href="campanha/index.html"><img src="docs/imagens/site-topo.png" alt="Página do projeto: uma pasta de caso de 1947 com o título L.A. Noire, em português do Brasil" width="820"></a></p>
+
+A [página do projeto](campanha/index.html) mostra o andamento, uma cena original com transcrição sincronizada (vozes sintéticas criadas do zero, sem clonar ninguém) e a convocação de vozes. A cena é refeita com `campanha/cena/gerar_cena.py`.
 
 ## Andamento
 
