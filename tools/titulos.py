@@ -93,9 +93,11 @@ def main():
         novo = dxt5(im.transpose(Image.FLIP_TOP_BOTTOM), orig[:0x70 + 128])
         assert len(novo) == len(orig)
         trocas.append((e["off"], novo)); print(caso, nm[caso])
+    import jornais; jn = jornais.jornais(f, tab); print("jornais:", len(jn))
     f.close()
     if previa: return
-    reempacotar(LIMPO, SAIDA, {PRIMEIRA + j: novo for j, (_, novo) in enumerate(trocas)})
+    novos = {PRIMEIRA + j: novo for j, (_, novo) in enumerate(trocas)}; novos.update(jn)
+    reempacotar(LIMPO, SAIDA, novos)
     print("ok ->", SAIDA)
 
 

@@ -68,6 +68,44 @@ def repack_big(src, dst, tr):
         o.write(tbl + struct.pack('<I', len(tbl) + 4))
     return total
 
+def _dds_como(original, img):
+    """Recodifica img (PIL) no mesmo formato/tamanho/mipmaps do DDS original do jogo."""
+    import io
+    from PIL import Image
+    h, w = struct.unpack_from('<II', original, 12)
+    mips = max(1, struct.unpack_from('<I', original, 28)[0]); cc = original[84:88]
+    if cc not in (b'DXT1', b'DXT5'): return None   # formato que nao sei recodificar: deixa o original
+    img = img.convert('RGBA')
+    if img.size != (w, h): img = img.resize((w, h), Image.LANCZOS)
+    bs = 8 if cc == b'DXT1' else 16; blocos = b''
+    for m in range(mips):
+        im = img if m == 0 else img.resize((max(1, w >> m), max(1, h >> m)), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, 'DDS', pixel_format=cc.decode()); d = b.getvalue()
+        blocos += d[-(max(1, (im.width + 3) // 4) * max(1, (im.height + 3) // 4) * bs):]
+    novo = original[:128] + blocos
+    return novo if len(novo) == len(original) else None
+
+def tex_overrides(f, ents):
+    """Texturas traduzidas (tribo/out/ui + nosso logo) DENTRO do out.wad.pc: o jogo ignora os arquivos soltos."""
+    import io
+    from PIL import Image
+    by = {e['name']: e for e in ents}; out = {}
+    src = os.path.join(ROOT, 'tribo', 'out', 'ui')
+    for base, _, files in os.walk(src):
+        for fn in files:
+            nome = 'out/ui/' + os.path.relpath(os.path.join(base, fn), src).replace(os.sep, '/')
+            if nome not in by: continue
+            meu = os.path.join(ROOT, 'texturas', fn)
+            d = bytearray(open(meu if fn == 'la_noire_logo.dds' and os.path.exists(meu) else os.path.join(base, fn), 'rb').read())
+            if d[:4] == b'DDS ' and struct.unpack_from('<I', d, 4)[0] != 124: struct.pack_into('<I', d, 4, 124)
+            e = by[nome]; f.seek(e['off']); orig = f.read(e['size'])
+            try: novo = _dds_como(orig, Image.open(io.BytesIO(bytes(d))))
+            except Exception as ex: print('textura ignorada', nome, ex); novo = None
+            if novo: out[nome] = novo
+            else: print('textura sem recodificar', nome, orig[84:88])
+    print('texturas dentro do pacote:', len(out))
+    return out
+
 def font_overrides(f, ents):
     by = {e['name']: e for e in ents}; out = {}
     for name, e in by.items():
@@ -83,7 +121,7 @@ def font_overrides(f, ents):
 
 def repack_wad(src, dst, tr):
     f, ents = wad.read_wad(src)
-    over = font_overrides(f, ents)
+    over = font_overrides(f, ents); over.update(tex_overrides(f, ents))
     f.seek(0, 2); fsize = f.tell()
     names_start = max(e['off'] + e['size'] for e in ents)
     f.seek(names_start); names_blob = f.read(fsize - names_start)

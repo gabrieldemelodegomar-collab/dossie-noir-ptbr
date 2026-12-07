@@ -3,14 +3,15 @@ Referencia de voz = a propria fala original em ingles (copia timbre E emocao daq
 Duracao-alvo = duracao da fala original (cabe na animacao facial).
 
 Uso: python dublar.py <pasta_audio_orig> <traducao.json> <saida> [nome ...]
-Rodar com C:\\FDP-ferramentas\\visao\\Scripts\\python.exe (numpy, soundfile).
+Rodar com o Python do projeto (DOSSIE_PYTHON) (numpy, soundfile).
 """
+import os
 import json, re, sys, subprocess, uuid, urllib.request, unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
-import os
 import numpy as np, soundfile as sf
-sys.path.insert(0, str(Path(__file__).resolve().parent)); import pausas, numeros, sincro
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import pausas, numeros, sincro, sotaque
+from refs_pt import falante
 
 API = "http://127.0.0.1:3900"
 OUVIDO = "http://127.0.0.1:3901"  # tools/ouvido.py (Parakeet na CPU): escuta sem ocupar a GPU
@@ -78,8 +79,19 @@ def segmentos(t):
             out.append(("fala", pend or 0, re.sub(r"\s+", " ", tk).strip())); pend = None
     return out
 
-def gerar_em_partes(texto_pt_bruto, texto_en_bruto, ref, f):
-    """Fala longa: gera trecho a trecho com a fatia correspondente do original como referencia."""
+def ref_pt(out, nome):
+    """Referencia em portugues do personagem (versao C, escolhida pelo Gabriel): primeiro a do proprio lote
+    (dub/<lote>/ref_pt), senao a da biblioteca geral (dub/_refs_pt). None = usa o original em ingles."""
+    quem = falante(nome)
+    for rj in (out / "ref_pt" / "refs.json", ROOT / "dub" / "_refs_pt" / "refs.json"):
+        if quem and rj.exists():
+            r = json.loads(rj.read_text(encoding="utf-8")).get(quem)
+            if r and Path(r["wav"]).exists(): return r
+    return None
+
+def gerar_em_partes(texto_pt_bruto, texto_en_bruto, ref, f, rp=None):
+    """Fala longa: gera trecho a trecho com a fatia correspondente do original como referencia
+    (ou, com rp, sempre a referencia em portugues do personagem)."""
     sp, se = segmentos(texto_pt_bruto), segmentos(texto_en_bruto)
     fp = [s for s in sp if s[0] == "fala"]; fe = [s for s in se if s[0] == "fala"]
     if len(fp) != len(fe) or len(fp) < 2 or any(s[1] <= 0 for s in fe):
@@ -90,9 +102,10 @@ def gerar_em_partes(texto_pt_bruto, texto_en_bruto, ref, f):
             partes.append(np.zeros(int(d * sr), np.float32)); t += d; continue
         a, b = int(t * sr), int(min(len(x), (t + d) * sr)); t += d
         fat = f.with_name(f.stem + f"_ref{i}.wav"); sf.write(str(fat), x[a:b], sr)
+        if rp: fat = Path(rp["wav"])
         tmp = f.with_name(f.stem + f"_p{i}.wav")
         if not tmp.exists():
-            tmp.write_bytes(post("/generate", dict(text=fp[i][2], language="pt", ref_text=fe[i][2], num_step=48,
+            tmp.write_bytes(post("/generate", dict(text=numeros.falar(fp[i][2]), language="pt", ref_text=rp["texto"] if rp else fe[i][2], num_step=48,
                                  duration=round(d, 2), seed=4200, denoise="true", postprocess_output="true", wav_bits="16"),
                                  {"ref_audio": (fat.name, fat.read_bytes())}))
         y, sr2 = sf.read(str(tmp), dtype="float32")
@@ -123,9 +136,11 @@ def main():
         conferido = rep.get(it["file"], {}).get("escolhida", {}).get("acerto") is not None
         if feito and not pick and (rapido or conferido):
             continue  # ja dublada (e conferida, no modo normal)
-        texto = limpa(fala[key]) if key in fala else numeros.falar(limpa(pt[key])); ref_txt = limpa(en.get(key, ""))
+        texto = numeros.falar(limpa(fala[key]) if key in fala else limpa(pt[key])); ref_txt = limpa(en.get(key, ""))
         if not texto or not ref_txt:
             continue
+        voz = texto   # versao C: texto normal (a troca "sempri/nomi" fazia o motor ler em ingles); o sotaque sai da referencia em PT
+        rp = None if "--ref-en" in sys.argv else ref_pt(out, it["file"])
         ref = out / "ref" / (it["file"][:-4] + ".wav")
         if not ref.exists(): mp3_to_wav(orig / it["file"], ref)
         dur = sf.info(str(ref)).duration                     # tamanho do arquivo original
@@ -134,15 +149,19 @@ def main():
         for k in range(1 if rapido else NV):
             d = round(alvo * (1.0, 0.95, 1.05, 1.0)[k], 2)   # fala do tamanho da fala original, nao do arquivo
             f = out / "var" / f"{it['file'][:-4]}-{k+1}.wav"
-            if not f.exists() and dur > 15 and gerar_em_partes(pt[key] if key not in fala else fala[key], en.get(key, ""), ref, f):
+            if not f.exists() and dur > 15 and gerar_em_partes(pt[key] if key not in fala else fala[key], en.get(key, ""), ref, f, rp):
                 pass
             if not f.exists():
-                campos = dict(text=texto, language="pt", num_step=48, duration=d,
+                campos = dict(text=voz, language="pt", num_step=48, duration=d,
                               seed=4200 + 71 * k, denoise="true", postprocess_output="true", wav_bits="16")
-                if dur <= 19.5:
-                    campos["ref_text"] = ref_txt  # acima de 20 s o VoiceStudio escolhe o melhor trecho sozinho
+                if rp:
+                    campos["ref_text"] = rp["texto"]; ref_voz = Path(rp["wav"])
+                else:
+                    ref_voz = ref
+                    if dur <= 19.5:
+                        campos["ref_text"] = ref_txt  # acima de 20 s o VoiceStudio escolhe o melhor trecho sozinho
                 try:
-                    f.write_bytes(post("/generate", campos, {"ref_audio": (ref.name, ref.read_bytes())}))
+                    f.write_bytes(post("/generate", campos, {"ref_audio": (ref_voz.name, ref_voz.read_bytes())}))
                 except Exception as ex:
                     print("ERRO", it["name"], ex, flush=True); continue
             sv = sincro.span(f); real = sv[1] - sv[0]
@@ -161,7 +180,7 @@ def main():
         final = out / (it["file"][:-4] + ".wav")
         # encaixa no tempo do original: comeca quando o ator comeca, termina quando ele termina, mesmo tamanho de arquivo
         best["razao"] = round(sincro.posicionar(out / "var" / f"{it['file'][:-4]}-{best['k']}.wav", ref, final), 3)
-        rep[it["file"]] = dict(chave=key, texto=texto, original=ref_txt, dur_orig=round(alvo, 2), arquivo=round(dur, 2),
+        rep[it["file"]] = dict(chave=key, texto=texto, voz=voz, sotaque="C", ref_voz=(rp or {}).get("origem", "original em ingles"), original=ref_txt, dur_orig=round(alvo, 2), arquivo=round(dur, 2),
                                fala_orig=[round(on_o, 2), round(off_o, 2)], sincro=1, escolhida=best, variantes=res)
         rep_p.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     print("FIM")

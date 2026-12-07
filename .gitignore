@@ -40,3 +40,9 @@ config.local.ps1
 /dub_sem_legenda_pt.json
 /previa-privada*
 /teaser-privado*
+# pacotes do instalador ficam só na máquina de quem monta (contêm material do jogo e vozes de protótipo)
+/pacote/
+/pacote_instalador/
+/instalador/pacote/
+!/instalador/dist/
+!/instalador/dist/Instalar.exe

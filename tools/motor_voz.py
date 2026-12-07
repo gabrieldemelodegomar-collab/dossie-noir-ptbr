@@ -102,20 +102,22 @@ def trabalhador():
     while True:
         prim = FILA.get(); lote = [prim]; fim = time.time() + ESPERA
         chave = (prim["num_step"], prim["denoise"], prim["post"])
+        sozinho = prim.get("ref") is None or bool(prim.get("instruct"))   # voz desenhada / sem referencia: fora do lote
         sobra = []
-        while len(lote) < LOTE and time.time() < fim:
+        while not sozinho and len(lote) < LOTE and time.time() < fim:
             try: p = FILA.get(timeout=max(0.01, fim - time.time()))
             except queue.Empty: break
-            (lote if (p["num_step"], p["denoise"], p["post"]) == chave else sobra).append(p)
+            igual = (p["num_step"], p["denoise"], p["post"]) == chave and p.get("ref") is not None and not p.get("instruct")
+            (lote if igual else sobra).append(p)
         for p in sobra: FILA.put(p)
         try:
-            prompts = [prompt_de(p["ref"], p["ref_text"]) for p in lote]
+            prompts = [prompt_de(p["ref"], p["ref_text"]) if p.get("ref") is not None else None for p in lote]
             comum = dict(num_step=chave[0], denoise=chave[1], postprocess_output=chave[2], guidance_scale=2.0, preprocess_prompt=True)
             with torch.inference_mode():
                 if len(lote) == 1:   # exatamente a chamada do /generate (valores simples, speed=1.0)
                     p = lote[0]
                     outs = M.generate(text=p["text"], language=p["lang"], voice_clone_prompt=prompts[0], duration=p["dur"],
-                                      speed=1.0, instruct=None, **comum)
+                                      speed=1.0, instruct=p.get("instruct") or None, **comum)
                 else:
                     outs = M.generate(text=[p["text"] for p in lote], language=[p["lang"] for p in lote],
                                       voice_clone_prompt=prompts, duration=[p["dur"] for p in lote],
@@ -144,7 +146,7 @@ class H(BaseHTTPRequestHandler):
         texto = unicodedata.normalize("NFC", f["text"]); ref_text = f.get("ref_text") or None
         if normalize_for_tts: texto = normalize_for_tts(texto, lang)          # mesmo pre-processamento do /generate
         if strip_script_markup and ref_text: ref_text = strip_script_markup(ref_text) or None
-        p = dict(text=texto, lang=lang, ref=f["ref_audio"], ref_text=ref_text,
+        p = dict(text=texto, lang=lang, ref=f.get("ref_audio"), ref_text=ref_text, instruct=f.get("instruct") or None,
                  dur=float(dur) if dur else None, num_step=int(f.get("num_step", 32)),
                  denoise=f.get("denoise", "true") == "true", post=f.get("postprocess_output", "true") == "true", ok=threading.Event())
         FILA.put(p); p["ok"].wait()

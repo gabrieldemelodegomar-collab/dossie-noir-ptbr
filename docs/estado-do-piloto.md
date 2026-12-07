@@ -1,14 +1,14 @@
 # Estado do piloto
 
-Consulta ao painel da produção em 6 de dezembro de 2026. A esteira estava pausada durante a revisão dos primeiros casos.
+Consulta ao painel da produção em 7 de dezembro de 2026. A esteira estava pausada durante a revisão dos primeiros casos.
 
 | Métrica de produção | Contagem |
 | --- | ---: |
 | Lotes catalogados | 109 |
 | Falas catalogadas | 17.075 |
-| Falas dubladas | 9.304 |
-| Falas conferidas pelo crivo automático | 8.105 |
-| Falas instaladas na cópia local | 9.294 |
+| Falas dubladas | 9.919 |
+| Falas conferidas pelo crivo automático | 8.869 |
+| Falas instaladas na cópia local | 9.607 |
 | Falas instaladas em Reflexo | 133 |
 | Falas instaladas em Sem Garantia | 117 |
 
