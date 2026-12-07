@@ -11,7 +11,7 @@
 ## Montagem e teste
 
 1. Use `python -I tools/build.py` para montar os pacotes de texto em `build/`. Adicione `--install` somente quando quiser alterar os arquivos do jogo.
-2. Use `python -I tools/titulos.py --previa` para revisar as cartelas antes de usar o pacote gerado. No launcher, selecione **Français** para exibir também a transcrição das pistas. O texto é aplicado aos slots inglês e francês.
+2. Use `python -I tools/titulos.py --previa` para revisar as cartelas antes de usar o pacote gerado. Nas opções de inicialização da Steam, use `--language french` para exibir também a transcrição das pistas. O texto é aplicado aos slots inglês e francês.
 3. Instale o áudio pelo painel, agrupado pelo pacote do jogo. Feche o jogo antes de trocar arquivos. Reexecutar a montagem de texto pode sobrescrever pacotes de DLC que já tinham sido instalados com áudio. Nesse caso, aplique novamente o áudio pelo painel.
 4. Repita a mesma cena dentro do jogo para conferir entradas e finais de fala, pausas, omissões, títulos e pistas. As métricas da central medem as etapas técnicas, e a validação em jogo é uma etapa separada.
 

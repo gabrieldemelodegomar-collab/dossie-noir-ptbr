@@ -1,20 +1,29 @@
 # Estado do piloto
 
-Consulta ao painel da produção em 7 de dezembro de 2026. A esteira estava pausada durante a revisão dos primeiros casos.
+## Piloto 0.3 · 7 de dezembro de 2026
 
-| Métrica de produção | Contagem |
+O pacote de uso pessoal foi remontado a partir da instalação ativa do jogo depois da migração do ambiente de produção. Inclui o áudio aplicado no jogo, texturas atualizadas de menus e títulos e a correção da capa e do relevo do livro de encomendas. A capa ainda precisa ser vista em jogo para validação visual.
+
+| Medida | Contagem |
 | --- | ---: |
 | Lotes catalogados | 109 |
 | Falas catalogadas | 17.075 |
 | Falas elegíveis para dublagem | 16.865 |
-| Falas dubladas | 8.232 |
+| Falas com voz gerada | 8.232 |
 | Falas conferidas pelo crivo automático | 7.703 |
-| Entradas de áudio no pacote Piloto 0.2 | 7.626 |
-| Entradas de áudio no pacote para Reflexo | 133 |
-| Entradas de áudio no pacote para Sem Garantia | 119 |
+| Entradas de áudio no Piloto 0.3 | 7.626 |
+| Arquivos reconstruídos no Piloto 0.3 | 13 |
 
-O usuário identificou falas atrasadas, falas ausentes e cartelas de casos em inglês. O piloto inclui ferramentas para ajustar as janelas de fala e montar cartelas PT-BR. A nova sincronização precisa ser revista em jogo, especialmente nas interações do segundo caso.
+Patrulha, Flashbacks, Trânsito e Homicídios têm voz gerada para todas as falas elegíveis. Narcóticos tem 1.541 de 3.277. Incêndios, crimes de rua, falas gerais e pedestres ainda estão na fila da central. A nova rodada usa referências em português e ajustes de ritmo. O estado da central registra o avanço por etapa, e a instalação no jogo pode ocorrer em momentos diferentes.
 
-O Piloto 0.2 é para uso pessoal e contém legendas, fontes, títulos e dublagem parcial. A instalação e a restauração dos 12 arquivos foram testadas em uma cópia isolada com SHA-256. O pacote experimental de documentos ficou fora desta edição. O livro de encomendas tem uma versão experimental em teste no ambiente de desenvolvimento.
+## Como a versão foi verificada
 
-A [página do projeto](https://gabriel.tail39b60b.ts.net:8443/#fita) tem amostras de Reflexo e Sem Garantia com as vozes do mod. O apoio via [Pix voluntário](https://gabriel.tail39b60b.ts.net:8443/#apoio) já está ativo.
+- O montador comparou a instalação ativa com os originais da versão Steam e conferiu os arquivos reconstruídos por SHA-256.
+- A instalação e a restauração foram verificadas em uma cópia isolada.
+- As [amostras públicas de Reflexo e Sem Garantia](https://gabriel.tail39b60b.ts.net:8443/#fita) foram reeditadas a partir de nove entradas de áudio do piloto.
+
+Os 12 arquivos do Piloto 0.2 coincidem, por SHA-256, com os arquivos correspondentes da instalação ativa. O 13º arquivo do Piloto 0.3 acrescenta a correção do livro. O conjunto de 7.626 entradas de áudio permanece o mesmo.
+
+## Distribuição
+
+A [página de downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest) oferece uma demonstração original para abrir no navegador e o aplicativo do instalador. O ZIP com a tradução e as vozes do piloto é de uso pessoal. O [apoio via Pix](https://gabriel.tail39b60b.ts.net:8443/#apoio) é voluntário.

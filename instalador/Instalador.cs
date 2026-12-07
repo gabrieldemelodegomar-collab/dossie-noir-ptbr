@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Instalador Dossiê Noir PT-BR")]
 [assembly: System.Reflection.AssemblyProduct("Dossiê Noir PT-BR")]
-[assembly: System.Reflection.AssemblyVersion("0.2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.3.0.0")]
 
 namespace DossieNoir
 {
@@ -431,7 +431,7 @@ namespace DossieNoir
             var mpath = Path.Combine(pacote, "manifesto.json");
             if (!File.Exists(mpath))
             {
-                Log("Não encontrei a pasta 'pacote' ao lado do instalador.");
+                Log("Para instalar o mod, extraia o ZIP do piloto inteiro. A pasta 'pacote' deve ficar ao lado de Instalar.exe.");
                 Log("Extraia o arquivo baixado inteiro e rode o Instalar.exe de dentro da pasta.");
                 btnInstalar.Enabled = false;
             }
@@ -510,7 +510,7 @@ namespace DossieNoir
                 catch (Exception e) { Log("O mod foi instalado. O atalho não pôde ser criado: " + e.Message); }
             }
             Log("Instalação concluída. Os originais estão em " + PastaBackup());
-            Log("Use Français no launcher para exibir as transcrições em PT-BR.");
+            Log("Para ver as transcrições em PT-BR, use o atalho ou configure --language french nas opções de inicialização da Steam.");
         }
 
         void Desinstalar()

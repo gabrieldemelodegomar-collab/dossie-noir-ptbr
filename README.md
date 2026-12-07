@@ -1,94 +1,62 @@
-<p align="center"><img src="docs/imagens/logo-dossie-noir-ptbr.png" alt="Logo do Dossiê Noir PT-BR em vermelho e dourado" width="180"></p>
+<p align="center">
+  <img src="docs/imagens/logo-dossie-noir-ptbr.png" width="140" alt="Emblema Dossiê Noir PT-BR">
+</p>
 
 <h1 align="center">Dossiê Noir PT-BR</h1>
 
-<p align="center"><b>Legendas, fontes e dublagem em português brasileiro para L.A. Noire (PC, Steam)</b><br>
-Projeto de fãs, sem fins lucrativos · em desenvolvimento</p>
+<p align="center"><strong>L.A. Noire em português do Brasil</strong><br>
+Legendas, fontes e dublagem em desenvolvimento para PC · Steam</p>
 
-<p align="center"><a href="https://gabriel.tail39b60b.ts.net:8443/"><img src="docs/imagens/site-topo.png" alt="Página do Dossiê Noir: uma pasta de caso de 1947" width="820"></a></p>
+<p align="center">
+  <a href="https://gabriel.tail39b60b.ts.net:8443/#fita">▶ Ouvir a dublagem</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest">↓ Downloads</a>
+  &nbsp;·&nbsp;
+  <a href="docs/instalacao.md">Guia de instalação</a>
+  &nbsp;·&nbsp;
+  <a href="https://gabriel.tail39b60b.ts.net:8443/#apoio">Apoiar com R$ 1+</a>
+</p>
 
-Na [página do projeto](https://gabriel.tail39b60b.ts.net:8443/#fita), você pode ouvir trechos dublados de **Sem Garantia** e **Reflexo** e acompanhar o andamento. O repositório também inclui uma [demonstração original](campanha/index.html) com vozes sintéticas genéricas.
+<a href="https://gabriel.tail39b60b.ts.net:8443/#fita"><img src="docs/imagens/site-topo.png" alt="A capa do site do Dossiê Noir com um microfone sobre uma mesa de investigação"></a>
 
-## Andamento
+## Comece por aqui
 
-Contagem da central de dublagem em 7 de dezembro de 2026.
+| Para quem | O que está disponível |
+| --- | --- |
+| **Quero ouvir** | Ouça Phelps, Dunn e Clovis nas fitas de [Reflexo e Sem Garantia](https://gabriel.tail39b60b.ts.net:8443/#fita), reconstruídas a partir das falas aplicadas no Piloto 0.3. |
+| **Quero experimentar sem instalar o jogo** | Baixe **Demonstracao-Dossie-Noir.zip**, extraia e abra `index.html`. A cena original vem com áudio, transcrição e teaser. |
+| **Quero baixar o instalador** | Baixe **Dossie-Noir-Instalador-Windows.zip**. Para aplicar a dublagem, o aplicativo precisa da pasta `pacote` de um piloto local. |
+| **Já tenho o piloto completo** | Extraia tudo, abra `Instalar.exe` e siga o [guia de instalação e restauração](docs/instalacao.md). |
+| **Quero desenvolver ou conferir o código** | Consulte o [guia técnico](docs/tecnico.md), o [guia de operação](docs/operacao.md) e o [registro do piloto](docs/estado-do-piloto.md). |
 
-| Etapa | Contagem |
+**[Baixar a demonstração e o instalador no GitHub Releases →](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest)**
+
+## Piloto 0.3
+
+A edição de uso pessoal foi remontada a partir da instalação ativa do jogo. Inclui legendas, fontes, títulos com texturas atualizadas e **7.626 entradas de áudio**. A instalação e a restauração de **13 arquivos** foram conferidas por SHA-256 em uma cópia isolada.
+
+| Produção em 7 de dezembro de 2026 | Contagem |
 | --- | ---: |
-| Falas catalogadas no jogo | 17.075 |
+| Falas catalogadas | 17.075 |
 | Falas elegíveis para dublagem | 16.865 |
 | Falas com voz gerada | 8.232 |
 | Falas conferidas pelo crivo automático | 7.703 |
-| Entradas de áudio no pacote Piloto 0.2 | 7.626 |
+| Entradas de áudio aplicadas pelo Piloto 0.3 | 7.626 |
 
-| Parte do jogo | Voz gerada |
-| --- | --- |
-| Patrulha · Flashbacks · Trânsito · Homicídios | 100% das falas elegíveis |
-| Narcóticos | 1.541 de 3.277 |
-| Incêndios · Crimes de rua · falas gerais · pedestres | Na fila da central |
+Na central, Patrulha, Flashbacks, Trânsito e Homicídios têm voz gerada em todas as falas elegíveis. Narcóticos tem 1.541 de 3.277. A revisão em jogo continua. O piloto inclui a correção mais recente do relevo da capa do livro de encomendas. A revisão visual em jogo está pendente.
 
-Também prontos: todo o texto do jogo e dos DLCs em PT-BR, fontes com **ã/õ** de verdade, caderno, carimbos e menus traduzidos, títulos dos casos e manchetes de jornal refeitos, ajustes de sincronia e ritmo em falas dos primeiros casos.
+## Para desenvolver
 
-Em revisão: falas atrasadas em alguns casos, documentos fotografados e estabilidade do pacote experimental. O livro de encomendas já tem uma versão em teste.
+- [`instalador/`](instalador/) reúne o aplicativo Windows, a validação, a restauração e o montador de pacotes.
+- [`pipeline/`](pipeline/) contém a central de produção, o painel e o inventário.
+- [`tools/`](tools/) contém as ferramentas de formatos, extração, adaptação, voz e sincronização.
+- [`campanha/`](campanha/) contém a demonstração original e os materiais da campanha.
+- [`gps/`](gps/) contém um experimento separado para o minimapa.
 
-## Instalador
+## Participe
 
-O **Piloto 0.2** tem um instalador para Windows com o visual do site. A edição testada reúne legendas, fontes, títulos e dublagem parcial. Os documentos experimentais do cenário continuam em investigação.
+- [Relate um problema](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/issues/new/choose). Diga a versão, o caso, o personagem e o momento em que aconteceu.
+- Compartilhe a [fita do projeto](https://gabriel.tail39b60b.ts.net:8443/#fita) com quem joga em português.
+- [Apoie com R$ 1 ou mais via Pix](https://gabriel.tail39b60b.ts.net:8443/#apoio). O apoio é voluntário e ajuda a custear produção, revisão e testes.
 
-1. Com o jogo fechado, extraia o pacote inteiro e mantenha `Instalar.exe` e a pasta `pacote` juntos. Deixe cerca de **8 GB livres** no disco do jogo.
-2. Abra o instalador. Ele procura a instalação da Steam ou permite apontar manualmente a pasta que contém `LANoire.exe`.
-3. Em **Instalar o mod**, ele verifica os arquivos-base, prepara todos os arquivos novos e confere os hashes SHA-256 antes de aplicá-los. Os originais ficam em `final\pc\_DossieNoir_backup`.
-4. Use o atalho opcional **L.A. Noire PT-BR** ou selecione **Français** no launcher para ver as transcrições das pistas em português. Para reverter, use **Restaurar originais**.
-
-A instalação e a restauração dos **12 arquivos** foram testadas em uma cópia isolada, com conferência por SHA-256.
-
-O pacote não leva nenhum arquivo inteiro do jogo: guarda só as partes que mudam, e o instalador refaz o resto a partir da cópia de quem instala.
-
-| Arquivo | Para que serve |
-| --- | --- |
-| [`instalador/Instalador.cs`](instalador/Instalador.cs) | Código do instalador (C# 5, compila com o .NET Framework que já vem no Windows) |
-| [`instalador/Instalacao.cs`](instalador/Instalacao.cs) | Validação, aplicação do mod, backup e restauração |
-| [`instalador/compilar.ps1`](instalador/compilar.ps1) | Gera `instalador/dist/Instalar.exe` |
-| [`instalador/montar_pacote.py`](instalador/montar_pacote.py) | Compara os arquivos modificados com os originais e monta a pasta `pacote/` |
-
-Para montar um pacote a partir de uma instalação de trabalho:
-
-```powershell
-python -I instalador\montar_pacote.py --origem-mod "<pasta do jogo>\final\pc" --limpos <backup> --limpos <backup>\limpos --saida <saida>\pacote
-```
-
-Coloque `Instalar.exe` e a pasta `pacote` lado a lado para testar sua montagem local. Use `--sem-audio` para um pacote só com texto, fontes e texturas.
-
-> **Sobre as vozes.** O protótipo usa clones de timbre dos atores originais e fica só no PC de quem desenvolve. Por isso não há pacote público com dublagem.
-
-## Como ajudar
-
-- **Revisão**: jogar um caso e anotar falas fora de tempo, cortadas ou com pronúncia estranha.
-- **Código**: ferramentas em Python para os formatos `.big.pc`, `.wad.pc`, FSB4, DDS e ATB, todas em [`tools/`](tools/).
-- **Apoio financeiro**: veja abaixo.
-
-## Apoie o projeto
-
-O apoio paga o computador e a energia da esteira de dublagem, a revisão de áudio e a manutenção das ferramentas. Apoiar é voluntário e não dá acesso a arquivos do jogo nem às vozes do protótipo. Veja a [proposta de patrocínio](docs/patrocinio.md).
-
-- [**Apoie com R$ 1 ou mais via Pix**](https://gabriel.tail39b60b.ts.net:8443/#apoio).
-- O GitHub Sponsors ainda aguarda ativação.
-
-## Estrutura do repositório
-
-| Pasta | Conteúdo |
-| --- | --- |
-| `instalador/` | Instalador automático e montador de pacote |
-| `pipeline/` | Central de dublagem local: orquestrador, painel web e inventário do build |
-| `tools/` | Extração, adaptação de texto, geração de voz, sincronização, fontes e reempacotamento |
-| `gps/` | Experimento de GPS para o minimapa, independente da dublagem |
-| `campanha/` | Página do projeto, demonstração original, teaser, capa e textos |
-| `docs/` | Estado do trabalho, operação e patrocínio |
-
-Para retomar o desenvolvimento no Windows, veja o [guia de operação](docs/operacao.md).
-
-## Créditos e avisos
-
-- L.A. Noire é marca da Rockstar Games e da Take-Two Interactive. Este é um projeto de fãs sem afiliação. É preciso ter o jogo original da Steam.
-- Parte do texto-base vem das traduções de fãs da **Tribo Gamer/GGames** e da revisão do **Senazz**. Esse texto só entra em um pacote público com a autorização deles.
-- Nenhum arquivo do jogo, chave ou executável da Rockstar é hospedado aqui.
+Projeto de fãs sem afiliação com Rockstar Games ou Take-Two Interactive. A instalação exige o jogo original. Créditos do texto-base à Tribo Gamer/GGames e à revisão do Senazz. O ZIP com a dublagem e a tradução do piloto é de uso pessoal.

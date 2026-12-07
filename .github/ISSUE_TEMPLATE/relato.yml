@@ -1,0 +1,25 @@
+name: Relatar um problema
+description: Conte o que aconteceu no instalador, no jogo ou no site.
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - Instalador
+        - Jogo
+        - Site ou demonstração
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão
+      description: Informe a versão do piloto, o nome do ZIP ou a página, conforme o caso.
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que aconteceu?
+      description: Inclua os passos. No jogo, diga o caso, o personagem e em que momento ocorreu.
+    validations:
+      required: true

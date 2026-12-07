@@ -22,7 +22,7 @@ MB = 1 << 20
 
 
 def assinatura(path):
-    """Assinatura rápida: tamanho + SHA-256 dos primeiros 16 MB, dos últimos 16 MB e da tabela.
+    """Assinatura rápida: tamanho + SHA-256 dos primeiros e dos últimos 16 MB.
     O instalador calcula exatamente igual (Instalador.cs: Assinatura)."""
     h = hashlib.sha256()
     size = os.path.getsize(path)
@@ -174,7 +174,7 @@ def main():
         mod = os.path.join(a.origem_mod, nome)
         orig = next((os.path.join(d, nome) for d in a.limpos if os.path.exists(os.path.join(d, nome))), None)
         if not os.path.exists(mod) or not orig: continue
-        if os.path.getsize(mod) == os.path.getsize(orig) and assinatura(mod) == assinatura(orig):
+        if os.path.getsize(mod) == os.path.getsize(orig) and sha_arquivo(mod) == sha_arquivo(orig):
             print('%-28s igual ao original, fica de fora' % nome); continue
         print('%-28s comparando...' % nome, flush=True)
         if nome.endswith('.wad.pc'):
