@@ -13,24 +13,23 @@ Na [página do projeto](https://gabriel.tail39b60b.ts.net:8443/#fita), você pod
 
 Contagem da central de dublagem em 7 de dezembro de 2026.
 
-| Etapa | Feito | Total | |
-| --- | ---: | ---: | --- |
-| Falas catalogadas no jogo | 17.075 | 17.075 | `██████████` 100% |
-| Falas com texto PT-BR pronto | 16.791 | 17.075 | `██████████` 98% |
-| Falas com voz gerada | 9.919 | 16.791 | `██████░░░░` 59% |
-| Falas conferidas pelo crivo automático | 8.869 | 16.791 | `█████░░░░░` 53% |
-| Entradas de áudio no pacote Piloto 0.2 | 7.626 | 16.791 | 45% |
+| Etapa | Contagem |
+| --- | ---: |
+| Falas catalogadas no jogo | 17.075 |
+| Falas elegíveis para dublagem | 16.865 |
+| Falas com voz gerada | 8.232 |
+| Falas conferidas pelo crivo automático | 7.703 |
+| Entradas de áudio no pacote Piloto 0.2 | 7.626 |
 
 | Parte do jogo | Voz gerada |
 | --- | --- |
-| Patrulha · Flashbacks · Trânsito · Homicídios | quase completa (98–99%) |
-| Narcóticos | 91% |
-| Incêndios | 10% |
-| Crimes de rua · falas gerais · pedestres | ainda não começou |
+| Patrulha · Flashbacks · Trânsito · Homicídios | 100% das falas elegíveis |
+| Narcóticos | 1.541 de 3.277 |
+| Incêndios · Crimes de rua · falas gerais · pedestres | Na fila da central |
 
-Também prontos: todo o texto do jogo e dos DLCs em PT-BR, fontes com **ã/õ** de verdade, caderno, carimbos e menus traduzidos, títulos dos casos e manchetes de jornal refeitos, sincronia e ritmo das falas ajustados ao movimento da boca.
+Também prontos: todo o texto do jogo e dos DLCs em PT-BR, fontes com **ã/õ** de verdade, caderno, carimbos e menus traduzidos, títulos dos casos e manchetes de jornal refeitos, ajustes de sincronia e ritmo em falas dos primeiros casos.
 
-Em revisão: falas atrasadas em alguns casos, documentos do mundo (fotos de papel) ainda em inglês e um travamento que estamos investigando no pacote de documentos.
+Em revisão: falas atrasadas em alguns casos, documentos fotografados e estabilidade do pacote experimental. O livro de encomendas já tem uma versão em teste.
 
 ## Instalador
 

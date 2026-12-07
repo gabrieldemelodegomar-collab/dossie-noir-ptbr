@@ -5,15 +5,15 @@ const https = (v) => { try { const u = new URL(v); return u.protocol === "https:
 
 /* ---------- livro de andamento (dados da central em 7/12/2026) ---------- */
 const DIVISOES = [
-  ["Patrulha", 546, 558],
-  ["Flashbacks da guerra", 247, 256],
-  ["Trânsito", 2504, 2520],
-  ["Homicídios", 3353, 3383],
-  ["Narcóticos", 2997, 3287],
-  ["Incêndios", 272, 2710],
-  ["Crimes de rua", 0, 596],
-  ["Falas gerais", 0, 380],
-  ["Pedestres e figurantes", 0, 3385],
+  ["Patrulha", 549, 549],
+  ["Flashbacks da guerra", 254, 254],
+  ["Trânsito", 2515, 2515],
+  ["Homicídios", 3373, 3373],
+  ["Narcóticos", 1541, 3277],
+  ["Incêndios", 0, 2696],
+  ["Crimes de rua", 0, 594],
+  ["Falas gerais", 0, 375],
+  ["Pedestres e figurantes", 0, 3232],
 ];
 const fmt = new Intl.NumberFormat("pt-BR");
 const corpo = document.querySelector("#livro-corpo");
