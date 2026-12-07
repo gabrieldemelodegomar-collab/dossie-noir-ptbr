@@ -7,7 +7,7 @@ Projeto de fãs, sem fins lucrativos · em desenvolvimento</p>
 
 <p align="center"><a href="campanha/index.html"><img src="docs/imagens/site-topo.png" alt="Página do projeto: uma pasta de caso de 1947 com o título L.A. Noire, em português do Brasil" width="820"></a></p>
 
-A [página do projeto](campanha/index.html) mostra o andamento, uma cena original com transcrição sincronizada (vozes sintéticas criadas do zero, sem clonar ninguém) e a convocação de vozes. A cena é refeita com `campanha/cena/gerar_cena.py`.
+A [página do projeto](campanha/index.html) mostra o andamento, uma cena original com transcrição sincronizada (vozes sintéticas criadas do zero, sem clonar ninguém) e as formas de apoio. A cena é refeita com `campanha/cena/gerar_cena.py`.
 
 ## Andamento
 
@@ -59,18 +59,17 @@ python -I instalador\montar_pacote.py --origem-mod "<pasta do jogo>\final\pc" --
 
 Depois, coloque `Instalar.exe` e a pasta `pacote` lado a lado e distribua os dois juntos. Use `--sem-audio` para um pacote só com texto, fontes e texturas.
 
-> **Sobre as vozes.** O protótipo usa clones de timbre dos atores originais e fica só no PC de quem desenvolve. Por isso ainda não há pacote público com dublagem. A versão pública vai usar **vozes de pessoas que autorizaram o uso**. Se você dubla, ou quer emprestar sua voz a um personagem, abra uma *issue*.
+> **Sobre as vozes.** O protótipo usa clones de timbre dos atores originais e fica só no PC de quem desenvolve. Por isso não há pacote público com dublagem.
 
 ## Como ajudar
 
-- **Vozes**: dubladores, profissionais ou amadores, para dar voz aos personagens com autorização por escrito.
 - **Revisão**: jogar um caso e anotar falas fora de tempo, cortadas ou com pronúncia estranha.
 - **Código**: ferramentas em Python para os formatos `.big.pc`, `.wad.pc`, FSB4, DDS e ATB, todas em [`tools/`](tools/).
 - **Apoio financeiro**: veja abaixo.
 
 ## Apoie o projeto
 
-O apoio paga a manutenção das ferramentas, gravações com vozes autorizadas e revisão de áudio. Apoiar é voluntário e não dá acesso a arquivos do jogo nem às vozes do protótipo. Veja a [proposta de patrocínio](docs/patrocinio.md).
+O apoio paga o computador e a energia da esteira de dublagem, a revisão de áudio e a manutenção das ferramentas. Apoiar é voluntário e não dá acesso a arquivos do jogo nem às vozes do protótipo. Veja a [proposta de patrocínio](docs/patrocinio.md).
 
 - **Pix / LivePix**: o jeito mais simples e barato para quem está no Brasil *(link em breve)*
 - **APOIA.se**: para apoio mensal *(link em breve)*

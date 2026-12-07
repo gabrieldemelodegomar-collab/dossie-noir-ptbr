@@ -5,7 +5,7 @@ O Dossiê Noir nasceu de uma pergunta simples. Como seria acompanhar as pistas d
 ## O que o apoio financia
 
 - Manutenção das ferramentas de teste, sincronização e revisão de áudio.
-- Gravação de cenas originais com vozes autorizadas e edição das falas.
+- Hardware e energia para a esteira de geração e conferência das falas.
 - Documentação dos ajustes para quem quer acompanhar ou contribuir.
 
 O primeiro objetivo é produzir uma cena original curta e publicar um comparativo que mostre o efeito das mudanças de timing. As atualizações de patrocínio vão registrar o que foi entregue e como os recursos foram usados. Apoiar é opcional e não dá acesso a arquivos do jogo ou às vozes do protótipo.

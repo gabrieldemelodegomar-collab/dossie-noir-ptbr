@@ -99,7 +99,6 @@ const ligar = (sel, url) => {
   if (!url) { if (el.tagName === "A" && el.classList.contains("botao")) el.hidden = true; return false; }
   el.href = url; el.hidden = false; el.target = "_blank"; el.rel = "noopener"; return true;
 };
-ligar("#link-voluntarios", https(config.voluntarios));
 ligar("#link-repo", https(config.repositorio));
 const algum = [ligar("#apoio-pix", https(config.pix)), ligar("#apoio-apoiase", https(config.apoiase)), ligar("#apoio-sponsors", https(config.sponsors))].some(Boolean);
 document.querySelector("#apoio-em-breve").hidden = algum;
