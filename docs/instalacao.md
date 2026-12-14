@@ -6,7 +6,7 @@
 | --- | --- |
 | Ouvir como a dublagem ficou | [Fita de Reflexo e Sem Garantia no site](https://gabriel.tail39b60b.ts.net:8443/#fita) |
 | Abrir uma demonstração sem o jogo | ZIP **Demonstracao-Dossie-Noir.zip** na [página de downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest). Inclui uma cena original com vozes sintéticas. |
-| Instalar o piloto | O ZIP completo está em preparação. Quando publicado nos [downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases), incluirá Instalar.exe e a pasta pacote com os arquivos do mod. |
+| Instalar o piloto | [ZIP completo de 875 MB](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/download/v0.4.1/Dossie-Noir-PTBR-Piloto-0.4.zip). Inclui Instalar.exe e a pasta pacote com os arquivos do mod. |
 
 O ZIP completo fica hospedado no GitHub. Extraia tudo e mantenha o aplicativo ao lado da pasta de arquivos do mod. A dublagem está em revisão.
 
