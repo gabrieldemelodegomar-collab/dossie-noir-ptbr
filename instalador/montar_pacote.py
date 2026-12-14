@@ -5,7 +5,8 @@ entradas que mudaram. O instalador refaz o arquivo no PC de quem instala a parti
 do original da própria cópia do jogo, então nenhum arquivo inteiro do jogo vai no pacote.
 
 Uso:
-  python -I montar_pacote.py --origem-mod <pasta com os .pc modificados>
+  python -I montar_pacote.py   (sem argumentos: tudo do projeto local -> pacote_instalador/pacote)
+  python -I montar_pacote.py --origem-mod <pasta com os .pc modificados> [--origem-mod <outra, menor prioridade>]
                              --limpos <pasta> [--limpos <outra>] --saida <pasta do pacote>
                              [--versao 0.1] [--sem-audio] [--uso pessoal|publico]
 
@@ -17,7 +18,13 @@ import argparse, hashlib, json, os, struct, sys
 ARQUIVOS = ['out.wad.pc', 'cases.big.pc', 'cases_1_1.big.pc',
             'dlc.dlc1.big.pc', 'dlc.dlc2.big.pc', 'dlc.dlc3.big.pc', 'dlc.dlc4.big.pc',
             'dlc.dlc5.big.pc', 'dlc.dlc6.big.pc', 'dlc.dlc8.big.pc', 'dlc.dlc9.big.pc',
-            'ui_streamed_textures.big.pc', 'props.high.big.pc', 'props.big.pc', 'da.big.pc']
+            'ui_streamed_textures.big.pc', 'props.high.big.pc', 'props.big.pc', 'da.big.pc', 'movies.big.pc']
+# Projeto local (C:\Mods\LANoire-PTBR): sem argumentos usa estas pastas.
+# Modificados: buildudio (DLC com texto + falas) vem antes de build (so texto/texturas).
+# Originais limpos: backup (out.wad, cases, cases_1_1, da) e backup\limpos (DLC, movies, props, ui).
+PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PADRAO_MOD = [os.path.join(PROJ, 'build', 'audio'), os.path.join(PROJ, 'build')]
+PADRAO_LIMPOS = [os.path.join(PROJ, 'backup'), os.path.join(PROJ, 'backup', 'limpos')]
 MB = 1 << 20
 
 
@@ -158,20 +165,22 @@ def sha_arquivo(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--origem-mod', required=True)
-    ap.add_argument('--limpos', action='append', required=True)
-    ap.add_argument('--saida', required=True)
-    ap.add_argument('--versao', default='0.1')
+    ap.add_argument('--origem-mod', action='append')
+    ap.add_argument('--limpos', action='append')
+    ap.add_argument('--saida', default=os.path.join(PROJ, 'pacote_instalador', 'pacote'))
+    ap.add_argument('--versao', default='0.4')
     ap.add_argument('--uso', default='pessoal', choices=['pessoal', 'publico'])
     ap.add_argument('--sem-audio', action='store_true')
     ap.add_argument('--so', action='append', help='montar so estes arquivos (teste)')
     a = ap.parse_args()
+    a.origem_mod = a.origem_mod or PADRAO_MOD
+    a.limpos = a.limpos or PADRAO_LIMPOS
 
     os.makedirs(a.saida, exist_ok=True)
     manifesto = {'nome': 'Dossiê Noir PT-BR', 'versao': a.versao, 'jogo': 'L.A. Noire (Steam, build 2382)',
                  'steam_appid': 110800, 'uso': a.uso, 'idioma_launcher': 'french', 'arquivos': []}
     for nome in (a.so or ARQUIVOS):
-        mod = os.path.join(a.origem_mod, nome)
+        mod = next((os.path.join(d, nome) for d in a.origem_mod if os.path.exists(os.path.join(d, nome))), '')
         orig = next((os.path.join(d, nome) for d in a.limpos if os.path.exists(os.path.join(d, nome))), None)
         if not os.path.exists(mod) or not orig: continue
         if os.path.getsize(mod) == os.path.getsize(orig) and sha_arquivo(mod) == sha_arquivo(orig):

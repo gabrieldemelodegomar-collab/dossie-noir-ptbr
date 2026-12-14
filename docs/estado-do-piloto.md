@@ -1,29 +1,18 @@
 # Estado do piloto
 
-## Piloto 0.3 · 7 de dezembro de 2026
-
-O pacote de uso pessoal foi remontado a partir da instalação ativa do jogo depois da migração do ambiente de produção. Inclui o áudio aplicado no jogo, texturas atualizadas de menus e títulos e a correção da capa e do relevo do livro de encomendas. A capa ainda precisa ser vista em jogo para validação visual.
+## Andamento em 14 de dezembro de 2026
 
 | Medida | Contagem |
 | --- | ---: |
-| Lotes catalogados | 109 |
 | Falas catalogadas | 17.075 |
-| Falas elegíveis para dublagem | 16.865 |
-| Falas com voz gerada | 8.232 |
-| Falas conferidas pelo crivo automático | 7.703 |
-| Entradas de áudio no Piloto 0.3 | 7.626 |
-| Arquivos reconstruídos no Piloto 0.3 | 13 |
+| Falas elegíveis | 16.865 |
+| Falas com voz gerada | 16.865 |
+| Falas processadas pelo crivo automático | 16.865 |
 
-Patrulha, Flashbacks, Trânsito e Homicídios têm voz gerada para todas as falas elegíveis. Narcóticos tem 1.541 de 3.277. Incêndios, crimes de rua, falas gerais e pedestres ainda estão na fila da central. A nova rodada usa referências em português e ajustes de ritmo. O estado da central registra o avanço por etapa, e a instalação no jogo pode ocorrer em momentos diferentes.
+A triagem de 9 de dezembro registrou 1.152 ocorrências de tempo e ritmo, incluindo 203 finais cortados. Esses números são da triagem e podem mudar com as correções. A revisão das cenas dentro do jogo continua.
 
-## Como a versão foi verificada
+## Piloto 0.4
 
-- O montador comparou a instalação ativa com os originais da versão Steam e conferiu os arquivos reconstruídos por SHA-256.
-- A instalação e a restauração foram verificadas em uma cópia isolada.
-- As [amostras públicas de Reflexo e Sem Garantia](https://gabriel.tail39b60b.ts.net:8443/#fita) foram reeditadas a partir de nove entradas de áudio do piloto.
+O piloto local é compatível com L.A. Noire da Steam no Windows, build 2382. O instalador reconstruiu 15 arquivos em uma cópia isolada e conferiu os hashes SHA-256. A restauração também foi conferida nessa cópia. O ZIP público contém o aplicativo e o guia. O pacote de tradução e dublagem está em revisão para lançamento público.
 
-Os 12 arquivos do Piloto 0.2 coincidem, por SHA-256, com os arquivos correspondentes da instalação ativa. O 13º arquivo do Piloto 0.3 acrescenta a correção do livro. O conjunto de 7.626 entradas de áudio permanece o mesmo.
-
-## Distribuição
-
-A [página de downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest) oferece uma demonstração original para abrir no navegador e o aplicativo do instalador. O ZIP com a tradução e as vozes do piloto é de uso pessoal. O [apoio via Pix](https://gabriel.tail39b60b.ts.net:8443/#apoio) é voluntário.
+As amostras de Reflexo e Sem Garantia no site vieram do Piloto 0.3 e têm seus próprios créditos.

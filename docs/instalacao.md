@@ -6,14 +6,16 @@
 | --- | --- |
 | Ouvir como a dublagem ficou | [Fita de Reflexo e Sem Garantia no site](https://gabriel.tail39b60b.ts.net:8443/#fita) |
 | Abrir uma demonstração sem o jogo | ZIP **Demonstracao-Dossie-Noir.zip** na [página de downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest). Inclui uma cena original com vozes sintéticas. |
-| Baixar o aplicativo do instalador | ZIP **Dossie-Noir-Instalador-Windows.zip** na [página de downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest). A instalação do mod requer também a pasta `pacote` de um piloto local. |
+| Baixar o aplicativo do instalador | [Download direto no site](https://gabriel.tail39b60b.ts.net:8443/downloads/Dossie-Noir-Instalador-Windows.zip) · [Download pelo GitHub](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest/download/Dossie-Noir-Instalador-Windows.zip). O aplicativo precisa da pasta `pacote` para instalar o mod. |
 | Instalar o piloto que já tenho | Use o `Instalar.exe` que acompanha o seu ZIP e siga os passos abaixo. O ZIP com a tradução e a dublagem é de uso pessoal. |
+
+O ZIP público contém o aplicativo e o guia. A tradução e as vozes do piloto ainda estão em revisão para lançamento público.
 
 ## Se você já tem o pacote do piloto
 
 ![Janela do instalador do Dossiê Noir com escolha da pasta, instalação e restauração](imagens/instalador-windows.png)
 
-1. Feche o jogo. Use a edição Steam para Windows, build 2382, e reserve **cerca de 8 GB livres** no disco do jogo.
+1. Feche o jogo. Use a edição Steam para Windows, build 2382, e tenha cerca de **10 GB livres** no disco do jogo.
 2. Extraia o ZIP inteiro. Deixe `Instalar.exe` e a pasta `pacote` no mesmo local.
 3. Abra `Instalar.exe` e confirme a instalação encontrada. Se precisar indicar a pasta manualmente, escolha a que contém `LANoire.exe`.
 4. Clique em **Instalar o mod**. Aguarde a mensagem de conclusão. O instalador prepara e confere os arquivos por SHA-256 e guarda os originais.

@@ -10,7 +10,7 @@ Legendas, fontes e dublagem em desenvolvimento para PC · Steam</p>
 <p align="center">
   <a href="https://gabriel.tail39b60b.ts.net:8443/#fita">▶ Ouvir a dublagem</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest">↓ Downloads</a>
+  <a href="https://gabriel.tail39b60b.ts.net:8443/downloads/Dossie-Noir-Instalador-Windows.zip">↓ Baixar instalador (ZIP)</a>
   &nbsp;·&nbsp;
   <a href="docs/instalacao.md">Guia de instalação</a>
   &nbsp;·&nbsp;
@@ -25,25 +25,17 @@ Legendas, fontes e dublagem em desenvolvimento para PC · Steam</p>
 | --- | --- |
 | **Quero ouvir** | Ouça Phelps, Dunn e Clovis nas fitas de [Reflexo e Sem Garantia](https://gabriel.tail39b60b.ts.net:8443/#fita), reconstruídas a partir das falas aplicadas no Piloto 0.3. |
 | **Quero experimentar sem instalar o jogo** | Baixe **Demonstracao-Dossie-Noir.zip**, extraia e abra `index.html`. A cena original vem com áudio, transcrição e teaser. |
-| **Quero baixar o instalador** | Baixe **Dossie-Noir-Instalador-Windows.zip**. Para aplicar a dublagem, o aplicativo precisa da pasta `pacote` de um piloto local. |
+| **Quero baixar o instalador** | [Baixar ZIP do site](https://gabriel.tail39b60b.ts.net:8443/downloads/Dossie-Noir-Instalador-Windows.zip) · [Baixar pelo GitHub](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest/download/Dossie-Noir-Instalador-Windows.zip). O aplicativo precisa da pasta `pacote` de um piloto compatível. |
 | **Já tenho o piloto completo** | Extraia tudo, abra `Instalar.exe` e siga o [guia de instalação e restauração](docs/instalacao.md). |
 | **Quero desenvolver ou conferir o código** | Consulte o [guia técnico](docs/tecnico.md), o [guia de operação](docs/operacao.md) e o [registro do piloto](docs/estado-do-piloto.md). |
 
 **[Baixar a demonstração e o instalador no GitHub Releases →](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest)**
 
-## Piloto 0.3
+## Andamento da dublagem
 
-A edição de uso pessoal foi remontada a partir da instalação ativa do jogo. Inclui legendas, fontes, títulos com texturas atualizadas e **7.626 entradas de áudio**. A instalação e a restauração de **13 arquivos** foram conferidas por SHA-256 em uma cópia isolada.
+A central registra 16.865 falas elegíveis com voz gerada e analisada pelo crivo automático. A revisão de pronúncia, tempo das falas e cenas dentro do jogo continua. O instalador 0.4 foi testado com o piloto local em uma cópia isolada, com instalação e restauração de 15 arquivos.
 
-| Produção em 7 de dezembro de 2026 | Contagem |
-| --- | ---: |
-| Falas catalogadas | 17.075 |
-| Falas elegíveis para dublagem | 16.865 |
-| Falas com voz gerada | 8.232 |
-| Falas conferidas pelo crivo automático | 7.703 |
-| Entradas de áudio aplicadas pelo Piloto 0.3 | 7.626 |
-
-Na central, Patrulha, Flashbacks, Trânsito e Homicídios têm voz gerada em todas as falas elegíveis. Narcóticos tem 1.541 de 3.277. A revisão em jogo continua. O piloto inclui a correção mais recente do relevo da capa do livro de encomendas. A revisão visual em jogo está pendente.
+[Ver detalhes do piloto e da revisão](docs/estado-do-piloto.md)
 
 ## Para desenvolver
 

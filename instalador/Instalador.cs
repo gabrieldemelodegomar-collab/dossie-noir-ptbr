@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Instalador Dossiê Noir PT-BR")]
 [assembly: System.Reflection.AssemblyProduct("Dossiê Noir PT-BR")]
-[assembly: System.Reflection.AssemblyVersion("0.3.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.0.0")]
 
 namespace DossieNoir
 {
@@ -569,10 +569,43 @@ namespace DossieNoir
             return erros;
         }
 
+        // Teste sem janela numa COPIA do jogo: Instalar.exe --testar <pasta do jogo copiada>
+        // instala (com backup), confere o SHA-256 de cada arquivo instalado, restaura e confere a assinatura do original.
+        static int Testar(string jogo)
+        {
+            var pac = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pacote");
+            var m = Manifesto.Ler(Path.Combine(pac, "manifesto.json"));
+            int erros = 0; var sw = Stopwatch.StartNew();
+            Console.WriteLine("== instalar ({0} {1})", m.Nome, m.Versao);
+            Instalacao.Aplicar(jogo, pac, m, t => Console.WriteLine("  " + t), v => { });
+            Console.WriteLine("   instalado em {0:0}s", sw.Elapsed.TotalSeconds);
+            foreach (var a in m.Arquivos)
+            {
+                var alvo = Path.Combine(jogo, "final", "pc", Instalacao.NomeAlvo(a.Alvo));
+                string sha; using (var f = File.OpenRead(alvo)) using (var h = System.Security.Cryptography.SHA256.Create())
+                    sha = BitConverter.ToString(h.ComputeHash(f)).Replace("-", "").ToLowerInvariant();
+                bool ok = sha == a.NovoSha256.ToLowerInvariant(); if (!ok) erros++;
+                Console.WriteLine("   {0,-28} instalado {1}", Path.GetFileName(alvo), ok ? "ok" : "ERRO");
+            }
+            Console.WriteLine("   backup: {0}", File.Exists(Path.Combine(Instalacao.PastaBackup(jogo), "instalado.json")) ? "ok" : "ERRO");
+            Console.WriteLine("== restaurar"); sw.Restart();
+            Instalacao.Restaurar(jogo, t => Console.WriteLine("  " + t));
+            Console.WriteLine("   restaurado em {0:0}s", sw.Elapsed.TotalSeconds);
+            foreach (var a in m.Arquivos)
+            {
+                var alvo = Path.Combine(jogo, "final", "pc", Instalacao.NomeAlvo(a.Alvo));
+                bool ok = new FileInfo(alvo).Length == a.OriginalTamanho && Pacotes.Assinatura(alvo) == a.OriginalAssinatura; if (!ok) erros++;
+                Console.WriteLine("   {0,-28} original {1}", Path.GetFileName(alvo), ok ? "ok" : "ERRO");
+            }
+            Console.WriteLine(erros == 0 ? "TESTE OK" : "TESTE COM " + erros + " ERRO(S)");
+            return erros;
+        }
+
         [STAThread]
         static int Main(string[] args)
         {
             if (args.Length == 3 && args[0] == "--conferir") return Conferir(args[1], args[2]);
+            if (args.Length == 2 && args[0] == "--testar") return Testar(args[1]);
             using (var unico = new Mutex(false, "DossieNoirInstalador.Piloto"))
             {
                 if (!unico.WaitOne(0)) { MessageBox.Show("O instalador do Dossiê Noir já está aberto."); return 1; }
