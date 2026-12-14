@@ -15,6 +15,13 @@ namespace DossieNoir
             return Path.Combine(jogo, "final", "pc", "_DossieNoir_backup");
         }
 
+        internal static bool TemOperacaoInterrompida(string jogo)
+        {
+            var bk = PastaBackup(jogo);
+            return Directory.Exists(bk) && Directory.EnumerateDirectories(bk, ".*-*")
+                .Any(p => File.Exists(Path.Combine(p, "trocas-em-curso")));
+        }
+
         internal static string NomeAlvo(string alvo)
         {
             if (!Regex.IsMatch(alvo, @"\Afinal/pc/[a-zA-Z0-9_.]+\.pc\z") || alvo.Split('/')[2].StartsWith("."))
@@ -77,6 +84,8 @@ namespace DossieNoir
 
         internal static void Aplicar(string jogo, string pacote, Manifesto manifesto, Action<string> log, Action<double> progresso)
         {
+            if (TemOperacaoInterrompida(jogo))
+                throw new IOException("Há uma operação interrompida na pasta de backup. Preserve os arquivos de recuperação.");
             Verificar(manifesto, pacote);
             var bk = PastaBackup(jogo);
             var area = Path.Combine(bk, ".preparo-" + Guid.NewGuid().ToString("N"));
@@ -153,6 +162,7 @@ namespace DossieNoir
                     versao = manifesto.Versao, data = DateTime.Now.ToString("s"), arquivos = alvos.ToArray()
                 }), Encoding.UTF8);
                 if (Jogo.Aberto()) throw new IOException("Feche o L.A. Noire antes de aplicar os arquivos.");
+                File.WriteAllText(Path.Combine(area, "trocas-em-curso"), manifesto.Versao);
                 log("Todos os arquivos conferidos. Aplicando o mod…");
                 foreach (var t in trocas)
                 {
@@ -171,13 +181,19 @@ namespace DossieNoir
             }
             finally
             {
-                if (!preservar) Limpar(area);
+                if (!preservar)
+                {
+                    File.Delete(Path.Combine(area, "trocas-em-curso"));
+                    Limpar(area);
+                }
             }
             progresso(1);
         }
 
         internal static void Restaurar(string jogo, Action<string> log)
         {
+            if (TemOperacaoInterrompida(jogo))
+                throw new IOException("Há uma operação interrompida na pasta de backup. Preserve os arquivos de recuperação.");
             var bk = PastaBackup(jogo);
             var reg = Path.Combine(bk, "instalado.json");
             if (!File.Exists(reg)) throw new FileNotFoundException("Nenhuma instalação feita por este instalador foi encontrada nesta pasta.");
@@ -201,6 +217,8 @@ namespace DossieNoir
             Directory.CreateDirectory(area);
             try
             {
+                if (Jogo.Aberto()) throw new IOException("Feche o L.A. Noire antes de restaurar os arquivos.");
+                File.WriteAllText(Path.Combine(area, "trocas-em-curso"), "restaurar");
                 foreach (var t in trocas)
                 {
                     log("Restaurando " + Path.GetFileName(t.Alvo) + "…");
@@ -218,7 +236,11 @@ namespace DossieNoir
             }
             finally
             {
-                if (!preservar) Limpar(area);
+                if (!preservar)
+                {
+                    File.Delete(Path.Combine(area, "trocas-em-curso"));
+                    Limpar(area);
+                }
             }
             if (!Directory.EnumerateFileSystemEntries(bk).Any()) Directory.Delete(bk);
         }

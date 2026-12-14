@@ -6,7 +6,7 @@
 | --- | --- |
 | Ouvir como a dublagem ficou | [Fita de Reflexo e Sem Garantia no site](https://gabriel.tail39b60b.ts.net:8443/#fita) |
 | Abrir uma demonstração sem o jogo | ZIP **Demonstracao-Dossie-Noir.zip** na [página de downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest). Inclui uma cena original com vozes sintéticas. |
-| Instalar o piloto | [Baixe o ZIP completo](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/download/v0.4.1/Dossie-Noir-PTBR-Piloto-0.4.zip). Inclui Instalar.exe e a pasta pacote com os arquivos do mod. |
+| Instalar o piloto | O ZIP completo está em preparação. Quando publicado nos [downloads](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases), incluirá Instalar.exe e a pasta pacote com os arquivos do mod. |
 
 O ZIP completo fica hospedado no GitHub. Extraia tudo e mantenha o aplicativo ao lado da pasta de arquivos do mod. A dublagem está em revisão.
 
@@ -18,7 +18,8 @@ O ZIP completo fica hospedado no GitHub. Extraia tudo e mantenha o aplicativo ao
 2. Extraia o ZIP inteiro. Deixe `Instalar.exe` e a pasta `pacote` no mesmo local.
 3. Abra `Instalar.exe` e confirme a instalação encontrada. Se precisar indicar a pasta manualmente, escolha a que contém `LANoire.exe`.
 4. Clique em **Instalar o mod**. Aguarde a mensagem de conclusão. O instalador prepara e confere os arquivos por SHA-256 e guarda os originais.
-5. Abra pelo atalho opcional **L.A. Noire PT-BR**. Se preferir abrir pela biblioteca, vá em **Steam → Biblioteca → L.A. Noire → Propriedades → Geral → Opções de inicialização** e coloque `--language french` para exibir as transcrições das pistas.
+5. Na versão com atualizador, abra pelo atalho **L.A. Noire PT-BR**. Ele consulta o GitHub, baixa e aplica patches antes de abrir o jogo pela Steam. Em pastas protegidas, o Windows pode pedir autorização ao aplicar um patch. Sem internet, o atalho abre a versão instalada.
+6. Se preferir abrir pela biblioteca da Steam, coloque `--language french` nas opções de inicialização para exibir as transcrições das pistas. A consulta de patches acontece pelo atalho do mod.
 
 ## Como voltar ao jogo original
 

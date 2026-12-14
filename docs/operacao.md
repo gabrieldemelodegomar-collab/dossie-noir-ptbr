@@ -22,3 +22,11 @@
 Abra `campanha/index.html` no navegador. Áudios, capa e teaser são independentes do jogo. Os três endereços em `campanha/campanha.js` ativam os botões de apoio, conversa e compartilhamento. Os textos e o plano de lançamento ficam na mesma pasta.
 
 Com os dados locais importados, rode `python tools/previa_privada.py` para reconstruir a comparação PT-BR/inglês de Reflexo e Sem Garantia e o vídeo vertical da avaliação. O comando lê os oito trechos existentes e grava a saída em `preview/`, que fica fora do Git. Para ler diretamente de outra cópia local, defina `DOSSIE_DADOS` com o caminho dessa cópia.
+
+## Publicar uma atualização automática
+
+1. Escolha uma versão nova no formato `X.Y.Z`. Gere o pacote com `instalador/montar_pacote.py --uso publico --versao X.Y.Z`. Inclua todos os arquivos do piloto que fazem parte do mod. Como o pacote é cumulativo, quem joga pode pular versões.
+2. Rode `python instalador/montar_atualizacao.py CAMINHO_DO_PACOTE PASTA_DA_RELEASE`. O ZIP criado é `Dossie-Noir-Patch-v1.zip`.
+3. Anexe esse ZIP e o instalador completo à release `vX.Y.Z`. Publique como a versão mais recente depois dos testes. O atalho usa a versão, o tamanho e o SHA-256 registrados pelo GitHub para conferir o patch.
+
+As texturas e vozes entram pelo mesmo empacotamento de arquivos `.pc` do piloto. Para distribuir uma versão nova do próprio inicializador, use o instalador completo.

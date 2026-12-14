@@ -356,7 +356,7 @@ namespace DossieNoir
 
             lblAviso.SetBounds(26, 321, 768, 31);
             lblAviso.ForeColor = Ouro;
-            chkAtalho.Text = "Criar atalho com o idioma francês para exibir as transcrições em PT-BR";
+            chkAtalho.Text = "Criar atalho para jogar em PT-BR e receber atualizações do mod";
             chkAtalho.SetBounds(25, 357, 760, 27);
             chkAtalho.Checked = true;
             Botao(btnInstalar, "INSTALAR O MOD", 26, 398, 257);
@@ -508,31 +508,56 @@ namespace DossieNoir
             Instalacao.Aplicar(jogo, pacote, man, Log, Progresso);
             if (chkAtalho.Checked)
             {
-                try { CriarAtalho(); }
+                try { InstalarInicializador(); CriarAtalho(); }
                 catch (Exception e) { Log("O mod foi instalado. O atalho não pôde ser criado: " + e.Message); }
             }
             Log("Instalação concluída. Os originais estão em " + PastaBackup());
-            Log("Para ver as transcrições em PT-BR, use o atalho ou configure --language french nas opções de inicialização da Steam.");
+            Log("Use o atalho L.A. Noire PT-BR para jogar e receber patches.");
         }
 
         void Desinstalar()
         {
             Instalacao.Restaurar(jogo, Log);
+            var launcher = Path.Combine(jogo, Atualizador.Executavel);
+            var atalho = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "L.A. Noire PT-BR.lnk");
+            try
+            {
+                File.Delete(launcher);
+                if (File.Exists(atalho))
+                {
+                    dynamic ws = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+                    dynamic lnk = ws.CreateShortcut(atalho);
+                    if (string.Equals((string)lnk.TargetPath, launcher, StringComparison.OrdinalIgnoreCase)) File.Delete(atalho);
+                }
+            }
+            catch (Exception e) { Log("Originais restaurados. Não foi possível remover o inicializador ou o atalho: " + e.Message); }
             Log("Arquivos originais restaurados.");
+        }
+
+        void InstalarInicializador()
+        {
+            var alvo = Path.Combine(jogo, Atualizador.Executavel);
+            var temporario = alvo + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                using (var recurso = typeof(Janela).Assembly.GetManifestResourceStream("DossieNoir.Inicializador"))
+                using (var saida = new FileStream(temporario, FileMode.CreateNew))
+                    recurso.CopyTo(saida);
+                if (File.Exists(alvo)) File.Replace(temporario, alvo, null);
+                else File.Move(temporario, alvo);
+            }
+            finally { File.Delete(temporario); }
         }
 
         void CriarAtalho()
         {
             var desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-            var lingua = string.IsNullOrEmpty(man.IdiomaLauncher) ? "french" : man.IdiomaLauncher;
-            string steam = null;
-            try { using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam")) steam = k == null ? null : k.GetValue("SteamExe") as string; } catch { }
-            if (string.IsNullOrEmpty(steam) || !File.Exists(steam)) { Log("Steam não encontrada: atalho não criado. Use --language " + lingua + " nas opções de inicialização."); return; }
             var shell = Type.GetTypeFromProgID("WScript.Shell");
             dynamic ws = Activator.CreateInstance(shell);
             dynamic lnk = ws.CreateShortcut(Path.Combine(desk, "L.A. Noire PT-BR.lnk"));
-            lnk.TargetPath = steam.Replace('/', '\\');
-            lnk.Arguments = "-applaunch " + man.SteamAppId + " --language " + lingua;
+            lnk.TargetPath = Path.Combine(jogo, Atualizador.Executavel);
+            lnk.Arguments = "";
+            lnk.WorkingDirectory = jogo;
             lnk.IconLocation = Path.Combine(jogo, Jogo.Exe) + ",0";
             lnk.Description = "L.A. Noire com o Dossiê Noir PT-BR";
             lnk.Save();
@@ -608,7 +633,7 @@ namespace DossieNoir
         {
             if (args.Length == 3 && args[0] == "--conferir") return Conferir(args[1], args[2]);
             if (args.Length == 2 && args[0] == "--testar") return Testar(args[1]);
-            using (var unico = new Mutex(false, "DossieNoirInstalador.Piloto"))
+            using (var unico = new Mutex(false, Atualizador.MutexNome))
             {
                 if (!unico.WaitOne(0)) { MessageBox.Show("O instalador do Dossiê Noir já está aberto."); return 1; }
                 try
