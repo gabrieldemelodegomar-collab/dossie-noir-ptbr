@@ -10,7 +10,7 @@ Legendas, fontes e dublagem em desenvolvimento para PC · Steam</p>
 <p align="center">
   <a href="https://gabriel.tail39b60b.ts.net:8443/#fita">▶ Ouvir a dublagem</a>
   &nbsp;·&nbsp;
-  <a href="https://gabriel.tail39b60b.ts.net:8443/downloads/Dossie-Noir-Instalador-Windows.zip">↓ Baixar instalador (ZIP)</a>
+  <a href="https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/download/v0.4.1/Dossie-Noir-PTBR-Piloto-0.4.zip">↓ Baixar Piloto 0.4 completo</a>
   &nbsp;·&nbsp;
   <a href="docs/instalacao.md">Guia de instalação</a>
   &nbsp;·&nbsp;
@@ -25,7 +25,7 @@ Legendas, fontes e dublagem em desenvolvimento para PC · Steam</p>
 | --- | --- |
 | **Quero ouvir** | Ouça Phelps, Dunn e Clovis nas fitas de [Reflexo e Sem Garantia](https://gabriel.tail39b60b.ts.net:8443/#fita), reconstruídas a partir das falas aplicadas no Piloto 0.3. |
 | **Quero experimentar sem instalar o jogo** | Baixe **Demonstracao-Dossie-Noir.zip**, extraia e abra `index.html`. A cena original vem com áudio, transcrição e teaser. |
-| **Quero baixar o instalador** | [Baixar ZIP do site](https://gabriel.tail39b60b.ts.net:8443/downloads/Dossie-Noir-Instalador-Windows.zip) · [Baixar pelo GitHub](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/latest/download/Dossie-Noir-Instalador-Windows.zip). O aplicativo precisa da pasta `pacote` de um piloto compatível. |
+| **Quero jogar com o mod** | [Baixar ZIP completo](https://github.com/gabrieldemelodegomar-collab/dossie-noir-ptbr/releases/download/v0.4.1/Dossie-Noir-PTBR-Piloto-0.4.zip). Extraia tudo, abra Instalar.exe e confirme a pasta do jogo na Steam. |
 | **Já tenho o piloto completo** | Extraia tudo, abra `Instalar.exe` e siga o [guia de instalação e restauração](docs/instalacao.md). |
 | **Quero desenvolver ou conferir o código** | Consulte o [guia técnico](docs/tecnico.md), o [guia de operação](docs/operacao.md) e o [registro do piloto](docs/estado-do-piloto.md). |
 
@@ -51,4 +51,4 @@ A central registra 16.865 falas elegíveis com voz gerada e analisada pelo crivo
 - Compartilhe a [fita do projeto](https://gabriel.tail39b60b.ts.net:8443/#fita) com quem joga em português.
 - [Apoie com R$ 1 ou mais via Pix](https://gabriel.tail39b60b.ts.net:8443/#apoio). O apoio é voluntário e ajuda a custear produção, revisão e testes.
 
-Projeto de fãs sem afiliação com Rockstar Games ou Take-Two Interactive. A instalação exige o jogo original. Créditos do texto-base à Tribo Gamer/GGames e à revisão do Senazz. O ZIP com a dublagem e a tradução do piloto é de uso pessoal.
+Projeto de fãs sem afiliação com Rockstar Games ou Take-Two Interactive. A instalação exige o jogo original. Créditos do texto-base à Tribo Gamer/GGames e à revisão do Senazz. O ZIP público contém o instalador, a tradução e as vozes do piloto em revisão.

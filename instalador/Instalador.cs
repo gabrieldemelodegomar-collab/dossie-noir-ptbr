@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Instalador Dossiê Noir PT-BR")]
 [assembly: System.Reflection.AssemblyProduct("Dossiê Noir PT-BR")]
-[assembly: System.Reflection.AssemblyVersion("0.4.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.1.0")]
 
 namespace DossieNoir
 {
@@ -443,7 +443,9 @@ namespace DossieNoir
                     Instalacao.Verificar(manifesto, pacote);
                     man = manifesto;
                     Log(man.Nome + " · " + man.Versao + " · " + man.Arquivos.Count + " arquivos do jogo");
-                    lblAviso.Text = "Uso pessoal · Legendas, fontes, títulos e dublagem parcial.";
+                    lblAviso.Text = string.Equals(man.Uso, "publico", StringComparison.OrdinalIgnoreCase)
+                        ? "Piloto público · Dublagem em revisão."
+                        : "Uso pessoal · Legendas, fontes, títulos e dublagem parcial.";
                 }
                 catch (Exception erro) { Log("Pacote inválido: " + erro.Message); }
             }
